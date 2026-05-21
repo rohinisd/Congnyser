@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "loop_id": {
+      "type": "string"
+    },
+    "loop_name": {
+      "type": "string"
+    },
+    "parent_loop": {
+      "type": "string"
+    },
+    "schedule_kind": {
+      "enum": [
+        "static",
+        "dynamic",
+        "guided",
+        "auto",
+        "runtime"
+      ]
+    }
+  },
+  "required": [
+    "loop_id",
+    "loop_name",
+    "parent_loop",
+    "schedule_kind"
+  ],
+  "type": "object"
+}

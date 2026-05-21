@@ -1,0 +1,242 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 24,
+            "passed": 22,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779359238.484957,
+            "stop": 1779359238.7694566
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::test_input_tree_hash_locked",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00622638299864775,
+                "start": 1779359238.598703,
+                "stop": 1779359238.6239529,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py",
+                "trace": "def test_input_tree_hash_locked():\n        \"\"\"Fixture tree under the lab directory must match pinned SHA-256.\"\"\"\n>       assert _input_tree_checksum() == EXPECTED_INPUT_TREE_SHA256\nE       AssertionError: assert '87c050b257ed...fe3615626c20d' == '1703306aee92...c6c08a081f1d2'\nE         \nE         - 1703306aee922d2b5459a4c7ff5d5e60713cf73de36c5ef868ec6c08a081f1d2\nE         + 87c050b257ed3dfd4a203bf7f0b47c4e83ac0f47ab74cdcc21ffe3615626c20d\n\n/tests/test_outputs.py:99: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_outputs.py::test_report_file_exists",
+                "status": "passed",
+                "duration": 0.0003865969993057661,
+                "start": 1779359238.6242144,
+                "stop": 1779359238.625042,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_output_canonical_hash",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.008334042000569752,
+                "start": 1779359238.6252298,
+                "stop": 1779359238.6382213,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py",
+                "trace": "def test_output_canonical_hash():\n        \"\"\"Full report bytes must match the pinned canonical hash.\"\"\"\n        observed = _sha256_bytes(REPORT_PATH.read_bytes())\n>       assert observed == EXPECTED_OUTPUT_CANONICAL_HASH\nE       AssertionError: assert '16eb60dfb894...e695baaa05595' == '00f0c5603560...cb92d2cd7e510'\nE         \nE         - 00f0c560356097e7ceba641e342ae5e5a7fe2f7f762804b2076cb92d2cd7e510\nE         + 16eb60dfb8944e43d98cf66b83062c612a9edd81b8d424898afe695baaa05595\n\n/tests/test_outputs.py:110: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_outputs.py::test_top_level_keys_exact",
+                "status": "passed",
+                "duration": 0.0006439270000555553,
+                "start": 1779359238.6384573,
+                "stop": 1779359238.6395018,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_key_set",
+                "status": "passed",
+                "duration": 0.0004591469987644814,
+                "start": 1779359238.6397352,
+                "stop": 1779359238.6404932,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_field_hashes",
+                "status": "passed",
+                "duration": 0.000670382998578134,
+                "start": 1779359238.6481812,
+                "stop": 1779359238.6496778,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_internal_summary_consistency",
+                "status": "passed",
+                "duration": 0.0007363019976764917,
+                "start": 1779359238.6498942,
+                "stop": 1779359238.6511037,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_rederived_report_matches_file",
+                "status": "passed",
+                "duration": 0.0025190320011461154,
+                "start": 1779359238.651294,
+                "stop": 1779359238.654277,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_envelope_shadow_present",
+                "status": "passed",
+                "duration": 0.000621974999376107,
+                "start": 1779359238.654904,
+                "stop": 1779359238.6562014,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_exact_duplicate_shadow_present",
+                "status": "passed",
+                "duration": 0.0004435659993760055,
+                "start": 1779359238.6563964,
+                "stop": 1779359238.6574464,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_alias_envelope_shadow_present",
+                "status": "passed",
+                "duration": 0.0004336560014053248,
+                "start": 1779359238.6576188,
+                "stop": 1779359238.6586556,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_integrity_bad_alias_present",
+                "status": "passed",
+                "duration": 0.0005000819983251859,
+                "start": 1779359238.65883,
+                "stop": 1779359238.66,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_integrity_duplicate_module_id_present",
+                "status": "passed",
+                "duration": 0.00042820700036827475,
+                "start": 1779359238.660172,
+                "stop": 1779359238.661201,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_integrity_alias_cycle_present",
+                "status": "passed",
+                "duration": 0.00046504800047841854,
+                "start": 1779359238.6613736,
+                "stop": 1779359238.6623552,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_integrity_orphan_alias_present",
+                "status": "passed",
+                "duration": 0.0004855500010307878,
+                "start": 1779359238.662528,
+                "stop": 1779359238.6644783,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_maintenance_drops_experimental",
+                "status": "passed",
+                "duration": 0.002198026999394642,
+                "start": 1779359238.6646528,
+                "stop": 1779359238.6805687,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_merge_contested_positive",
+                "status": "passed",
+                "duration": 0.0008624340007372666,
+                "start": 1779359238.6809154,
+                "stop": 1779359238.737625,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_positive",
+                "status": "passed",
+                "duration": 0.0016086670002550818,
+                "start": 1779359238.7381382,
+                "stop": 1779359238.7417917,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_requisite_abort_present",
+                "status": "passed",
+                "duration": 0.0014903739993314957,
+                "start": 1779359238.7422957,
+                "stop": 1779359238.7466226,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_sufficient_short_circuit_present",
+                "status": "passed",
+                "duration": 0.0068507929991028504,
+                "start": 1779359238.7472494,
+                "stop": 1779359238.7551286,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_optional_only_stack_failure",
+                "status": "passed",
+                "duration": 0.001161330003014882,
+                "start": 1779359238.755662,
+                "stop": 1779359238.7576156,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_include_expansion_modules_present",
+                "status": "passed",
+                "duration": 0.001183356002002256,
+                "start": 1779359238.758042,
+                "stop": 1779359238.7616065,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_normalized_modules_sorted",
+                "status": "passed",
+                "duration": 0.0047078320021682885,
+                "start": 1779359238.7620041,
+                "stop": 1779359238.7674117,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_no_null_optional_keys",
+                "status": "passed",
+                "duration": 0.000735446999897249,
+                "start": 1779359238.7676873,
+                "stop": 1779359238.768925,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            }
+        ]
+    }
+}

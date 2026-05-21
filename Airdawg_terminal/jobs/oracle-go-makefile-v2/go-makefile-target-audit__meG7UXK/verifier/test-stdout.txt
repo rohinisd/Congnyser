@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 26 items
+
+../tests/test_outputs.py ..........................                      [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_tree_checksum
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_object_file_count_matches_glob
+PASSED ../tests/test_outputs.py::TestReportShape::test_output_canonical_hash
+PASSED ../tests/test_outputs.py::TestReportShape::test_top_level_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_summary_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestReportShape::test_field_hashes
+PASSED ../tests/test_outputs.py::TestFilters::test_experimental_dropped_under_maintenance
+PASSED ../tests/test_outputs.py::TestFilters::test_kind_suppressed_count
+PASSED ../tests/test_outputs.py::TestFilters::test_future_epoch_fenced_count
+PASSED ../tests/test_outputs.py::TestSlotCollision::test_slot_winner_s_slot_a
+PASSED ../tests/test_outputs.py::TestBindingStatuses::test_cycle_stub_on_loop_a
+PASSED ../tests/test_outputs.py::TestBindingStatuses::test_unresolved_bound_without_entry
+PASSED ../tests/test_outputs.py::TestBindingStatuses::test_ordinal_out_of_range
+PASSED ../tests/test_outputs.py::TestBindingStatuses::test_weak_inactive_when_weak_off
+PASSED ../tests/test_outputs.py::TestBindingStatuses::test_unresolved_package_on_missing_pkg
+PASSED ../tests/test_outputs.py::TestConstrainedSelection::test_reference_equivalence
+PASSED ../tests/test_outputs.py::TestConstrainedSelection::test_constrained_evicted_count_positive
+PASSED ../tests/test_outputs.py::TestConstrainedSelection::test_offset_bucket_cap_enforced
+PASSED ../tests/test_outputs.py::TestConstrainedSelection::test_offset_overflow_share_format
+PASSED ../tests/test_outputs.py::TestAttribution::test_stub_chain_orphan_on_cap_y
+PASSED ../tests/test_outputs.py::TestAttribution::test_stub_chain_root_on_fwd_heap
+PASSED ../tests/test_outputs.py::TestAttribution::test_no_null_optional_keys
+PASSED ../tests/test_outputs.py::TestRowShape::test_linked_stub_sort_order
+PASSED ../tests/test_outputs.py::TestRowShape::test_row_required_keys
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_weight_six_decimals
+============================== 26 passed in 0.95s ==============================

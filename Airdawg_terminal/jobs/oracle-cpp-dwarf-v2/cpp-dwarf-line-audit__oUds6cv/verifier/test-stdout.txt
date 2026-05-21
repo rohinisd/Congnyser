@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 32 items
+
+../tests/test_outputs.py ................................                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_tree_checksum
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_line_file_count_matches_glob
+PASSED ../tests/test_outputs.py::TestReportShape::test_output_canonical_hash
+PASSED ../tests/test_outputs.py::TestReportShape::test_top_level_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_summary_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestReportShape::test_field_hashes
+PASSED ../tests/test_outputs.py::TestFilters::test_experimental_dropped_under_maintenance
+PASSED ../tests/test_outputs.py::TestFilters::test_tag_suppressed_count
+PASSED ../tests/test_outputs.py::TestMerge::test_prologue_merge_contested_summary
+PASSED ../tests/test_outputs.py::TestMerge::test_merge_losers_on_helper_duplicate_address
+PASSED ../tests/test_outputs.py::TestMerge::test_duplicate_address_prologue_min_line
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_unexpected_break_present
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_expected_break_present
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_helper_cu_unexpected_gap
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_gap_findings_sorted
+PASSED ../tests/test_outputs.py::TestEffectiveIsStmt::test_prologue_end_forces_statement
+PASSED ../tests/test_outputs.py::TestEffectiveIsStmt::test_epilogue_begin_not_effective_statement
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_reference_equivalence
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_constrained_evicted_count_positive
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_evicted_address_share_format
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_address_bucket_cap_enforced
+PASSED ../tests/test_outputs.py::TestAttribution::test_adjacent_collision_partner
+PASSED ../tests/test_outputs.py::TestAttribution::test_stmt_chain_orphan_on_overlay_mate
+PASSED ../tests/test_outputs.py::TestAttribution::test_no_null_optional_keys
+PASSED ../tests/test_outputs.py::TestCuIntegrity::test_cu_orphan_count_positive
+PASSED ../tests/test_outputs.py::TestCuIntegrity::test_cu_cycle_count_positive
+PASSED ../tests/test_outputs.py::TestProloguePressure::test_prologue_pressure_total_positive
+PASSED ../tests/test_outputs.py::TestProloguePressure::test_prologue_pressure_on_overlay_row
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_line_sort_order
+PASSED ../tests/test_outputs.py::TestRowShape::test_row_required_keys
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_address_share_six_decimals
+======================== 32 passed in 179.93s (0:02:59) ========================

@@ -1,0 +1,6 @@
+{
+  "required_by_slot": {
+    "alpha": ["c-blade-01"],
+    "beta": ["c-shadow-01"]
+  }
+}

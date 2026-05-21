@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.1, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 24 items
+
+../tests/test_outputs.py F.F.....................                        [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_input_tree_hash_locked __________________________
+
+    def test_input_tree_hash_locked():
+        """Fixture tree under the lab directory must match pinned SHA-256."""
+>       assert _input_tree_checksum() == EXPECTED_INPUT_TREE_SHA256
+E       AssertionError: assert '87c050b257ed...fe3615626c20d' == '1703306aee92...c6c08a081f1d2'
+E         
+E         - 1703306aee922d2b5459a4c7ff5d5e60713cf73de36c5ef868ec6c08a081f1d2
+E         + 87c050b257ed3dfd4a203bf7f0b47c4e83ac0f47ab74cdcc21ffe3615626c20d
+
+/tests/test_outputs.py:99: AssertionError
+__________________________ test_output_canonical_hash __________________________
+
+    def test_output_canonical_hash():
+        """Full report bytes must match the pinned canonical hash."""
+        observed = _sha256_bytes(REPORT_PATH.read_bytes())
+>       assert observed == EXPECTED_OUTPUT_CANONICAL_HASH
+E       AssertionError: assert '16eb60dfb894...e695baaa05595' == '00f0c5603560...cb92d2cd7e510'
+E         
+E         - 00f0c560356097e7ceba641e342ae5e5a7fe2f7f762804b2076cb92d2cd7e510
+E         + 16eb60dfb8944e43d98cf66b83062c612a9edd81b8d424898afe695baaa05595
+
+/tests/test_outputs.py:110: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_file_exists
+PASSED ../tests/test_outputs.py::test_top_level_keys_exact
+PASSED ../tests/test_outputs.py::test_summary_key_set
+PASSED ../tests/test_outputs.py::test_summary_field_hashes
+PASSED ../tests/test_outputs.py::test_internal_summary_consistency
+PASSED ../tests/test_outputs.py::test_rederived_report_matches_file
+PASSED ../tests/test_outputs.py::test_envelope_shadow_present
+PASSED ../tests/test_outputs.py::test_exact_duplicate_shadow_present
+PASSED ../tests/test_outputs.py::test_alias_envelope_shadow_present
+PASSED ../tests/test_outputs.py::test_integrity_bad_alias_present
+PASSED ../tests/test_outputs.py::test_integrity_duplicate_module_id_present
+PASSED ../tests/test_outputs.py::test_integrity_alias_cycle_present
+PASSED ../tests/test_outputs.py::test_integrity_orphan_alias_present
+PASSED ../tests/test_outputs.py::test_maintenance_drops_experimental
+PASSED ../tests/test_outputs.py::test_merge_contested_positive
+PASSED ../tests/test_outputs.py::test_constrained_eviction_positive
+PASSED ../tests/test_outputs.py::test_requisite_abort_present
+PASSED ../tests/test_outputs.py::test_sufficient_short_circuit_present
+PASSED ../tests/test_outputs.py::test_optional_only_stack_failure
+PASSED ../tests/test_outputs.py::test_include_expansion_modules_present
+PASSED ../tests/test_outputs.py::test_normalized_modules_sorted
+PASSED ../tests/test_outputs.py::test_no_null_optional_keys
+FAILED ../tests/test_outputs.py::test_input_tree_hash_locked - AssertionError...
+FAILED ../tests/test_outputs.py::test_output_canonical_hash - AssertionError:...
+========================= 2 failed, 22 passed in 0.29s =========================

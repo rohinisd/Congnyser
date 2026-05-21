@@ -1,0 +1,90 @@
+---
+description: Local-only workflow for the Airdawg_terminal repo. Lives entirely on the Windows local filesystem at C:\Users\rohin\Projects\Airdawg_terminal — no OneDrive copy, no WSL copy. No remote git pushes/pulls. New tasks always live under tasks/<task-name>/. Submissions are flat zips. Asks the user follow-up questions in plain chat prose, not as MCQ pickers.
+alwaysApply: true
+---
+
+# Airdawg_terminal — Local Workflow
+
+This repository is operated **offline on the Windows host**. There is exactly one canonical copy: `C:\Users\rohin\Projects\Airdawg_terminal`. The deliverable for each task is the flat zip at `tasks/<task-name>.zip`, not a git push or PR. These rules apply to every session that touches this workspace.
+
+## Hard rules
+
+1. **Single canonical checkout — Windows local filesystem only.** All work happens at `C:\Users\rohin\Projects\Airdawg_terminal`. Never create or work in a copy under `OneDrive\` (OneDrive's "Files On-Demand" evicts cloud-only files and has destroyed in-flight task work) or under WSL (`/home/<user>/Airdawg_terminal`). If you discover either alternate copy on disk, ask the user whether to delete it before proceeding — do not silently mirror edits across copies.
+2. **Never run remote-affecting git commands.** Forbidden: `git push`, `git pull`, `git fetch`, `git remote add|set-url|rename`, `git clone <fork>` from inside the repo, `gh pr create`, `gh repo sync`, `gh repo fork`. If asked to "commit and push", commit only and tell the user pushing is disabled per the standing local-only setup.
+3. **Local git is fine and encouraged.** `git status`, `git diff`, `git log`, `git show`, `git restore`, `git checkout -- <path>`, `git add`, `git commit`, `git stash`, `git branch`, `git switch` (local only) — none of these touch the network.
+4. **All new tasks go under `tasks/<task-name>/`** in this checkout. Never scaffold a new task in `C:\dev\`, `C:\Temp\`, the Desktop, the workspace root, or any ad-hoc directory. The only acceptable parent for a new task tree is `C:\Users\rohin\Projects\Airdawg_terminal\tasks\`, alongside its row in `tasks\REGISTRY.md` and its flat zip at `tasks\<task-name>.zip`.
+5. **Submissions are flat zips, not PRs.** Build the zip with the project CLI (per `terminus-zip-tools.mdc`); never try to upload zips via git or `gh`.
+
+## Canonical paths
+
+- Repository root: `C:\Users\rohin\Projects\Airdawg_terminal`
+- Task tree: `C:\Users\rohin\Projects\Airdawg_terminal\tasks\<task-name>\`
+- Task zip: `C:\Users\rohin\Projects\Airdawg_terminal\tasks\<task-name>.zip`
+- Project rules: `C:\Users\rohin\Projects\Airdawg_terminal\.cursor\rules\*.mdc`
+- Project tools: `C:\Users\rohin\Projects\Airdawg_terminal\tools\terminus-task-tools\`
+
+## Tool routing inside this repo
+
+| Operation | Use |
+|---|---|
+| Read / Write / StrReplace a file | Direct Windows path, e.g. `C:\Users\rohin\Projects\Airdawg_terminal\tasks\<task>\instruction.md` |
+| `git`, basic `dir` / `ls`, file moves | PowerShell directly (`git -C 'C:\Users\rohin\Projects\Airdawg_terminal' …`) |
+| `python tools/terminus-task-tools/terminus_zip.py …` | Python is **not** installed on the Windows host. Run it inside a slim Python container (recipe below) until or unless the user installs Python natively. |
+| Docker container with the repo mounted | `docker run --rm -v 'C:\Users\rohin\Projects\Airdawg_terminal\tasks\<task>:/task:ro' <image> ...` (Docker Desktop accepts Windows paths directly). |
+| Bulk file copy / move / rename | `robocopy` (Windows built-in) for trees; `Copy-Item` / `Move-Item` for individual files. |
+| Heredocs / multi-line scripts | Write a `.ps1` or `.sh` helper file via the Write tool and invoke it; do **not** try to embed multi-line Python or bash inside a single PowerShell `-Command` argument — quoting will mangle. |
+
+### Python-via-Docker recipe
+
+For any time the project rules call for `python tools/terminus-task-tools/terminus_zip.py …`:
+
+```powershell
+docker run --rm `
+  -v 'C:\Users\rohin\Projects\Airdawg_terminal:/repo:rw' `
+  -w /repo `
+  python:3.13-slim `
+  bash -c 'pip install --quiet --no-cache-dir ruff==0.6.9 && python tools/terminus-task-tools/terminus_zip.py preflight tasks/<task-name>'
+```
+
+Swap `preflight` for `clean` / `build` / `verify-task` / `leak-check` as needed. The `ruff` install is only required for `preflight`; the other subcommands are stdlib-only and don't need it.
+
+### When working inside Cursor's chat (this agent)
+
+- Use the Read / Write / StrReplace tools with full Windows paths (no UNC `\\wsl.localhost\…`, no `/home/…`).
+- Use the Shell tool for PowerShell commands; reach for Docker for any Python step.
+- If a multi-line PowerShell command is getting eaten by quoting, write a `.ps1` helper file via the Write tool and run it with `powershell -File <path>`.
+
+## Line endings
+
+The repository commits files as LF. PowerShell tools and Cursor's Write tool both default to LF on Windows when writing fresh content, which matches the repo. Two pitfalls to watch for:
+
+- After any StrReplace on a tracked file, run `git -C 'C:\Users\rohin\Projects\Airdawg_terminal' diff --shortstat <path>`. If insertions ≈ deletions and equal the file's line count, the whole file got LF-flipped — `git checkout -- <path>` and re-apply the edit via a small Python script (run via the Docker recipe above) that preserves bytes.
+- For new files written via the Write tool, no extra step is needed; they're already LF.
+
+## Asking the user follow-up questions
+
+Ask follow-up questions in **plain chat prose**, not via the structured MCQ tool. The user prefers free-form answers in the prompt over picking from radio buttons. Number the questions, keep each one to one or two sentences, and let the user reply naturally in their next message. Reserve the structured-question tool only when the user explicitly asks for it.
+
+## When the user asks to "commit and push"
+
+Commit locally, then say something like:
+
+> Committed `<sha>` locally. Pushing is disabled per your local-only setup; the deliverable is `tasks\<task>.zip`. Let me know if you want me to rebuild the zip or hand it to you a different way.
+
+Do not silently skip the commit, and do not silently push.
+
+## When the user asks to "clone" or "set a remote"
+
+Confirm first. The default assumption for this repo is offline; clones from a fresh remote or `git remote add` should only happen when the user explicitly re-enables remote sync for a session.
+
+## Where to find the rest of the project rules
+
+This rule is the **local-workflow** layer. The Terminus Edition-2 task contract lives in the sibling rules under `.cursor\rules\`:
+
+- `terminus-project.mdc` — Fatal Mistakes, leakage policy, `task.toml` shape, zip rules, submission protocol. Always read first when authoring or editing a task.
+- `tb2-verifier-crash-safety.mdc` — canonical `tests/test.sh` shape for the May 2026 `allow_internet = false` world.
+- `tb2-prelaunch-checklist.mdc`, `tb2-submission-hygiene.mdc` — pre-submit gates.
+- `terminus-zip-tools.mdc` — when to use `tools/terminus-task-tools/terminus_zip.py` vs ad-hoc zip recipes.
+- The remaining `tb2-*.mdc` files cover instruction/spec consistency, anti-cheat, JSON canonicalisation, rubrics, difficulty calibration, static checks, per-test failure diagnosis.
+
+If a sibling rule conflicts with this file on a task-authoring detail, the sibling rule wins. This file only governs how the local-only workflow interacts with the rest of them.

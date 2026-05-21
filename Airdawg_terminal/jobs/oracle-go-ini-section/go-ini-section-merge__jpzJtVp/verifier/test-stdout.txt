@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 13 items
+
+../tests/test_outputs.py F............                                   [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_input_hashes_unchanged __________________________
+
+    def test_input_hashes_unchanged() -> None:
+        for rel, expected_hash in EXPECTED_INPUT_HASHES.items():
+            path = WORKSPACE / rel
+            assert path.is_file(), rel
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+>           assert actual == expected_hash, rel
+E           AssertionError: SPEC.md
+E           assert '695694e9f71d...971b234ee2a45' == 'f48641f8f3cc...74b3b77c2d10f'
+E             
+E             - f48641f8f3cc342bb97b135ff21607f471ce11d1c55776ff55674b3b77c2d10f
+E             + 695694e9f71de8f49a70ae572cedc639a7e597da96275d4fcc1971b234ee2a45
+
+/tests/test_outputs.py:487: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_output_raw_sha256
+PASSED ../tests/test_outputs.py::test_canonical_root_hash
+PASSED ../tests/test_outputs.py::test_top_level_keys
+PASSED ../tests/test_outputs.py::test_summary_keys_and_types
+PASSED ../tests/test_outputs.py::test_effective_vote_schema
+PASSED ../tests/test_outputs.py::test_matches_independent_derivation
+PASSED ../tests/test_outputs.py::test_stale_term_dropped_e_skip
+PASSED ../tests/test_outputs.py::test_field_hashes
+PASSED ../tests/test_outputs.py::test_effective_weights_sum_to_one_per_ballot
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_format
+PASSED ../tests/test_outputs.py::test_no_null_optional_keys
+FAILED ../tests/test_outputs.py::test_input_hashes_unchanged - AssertionError...
+=================== 1 failed, 12 passed in 100.97s (0:01:40) ===================

@@ -1,0 +1,5 @@
+{
+  "default_promotion": "q",
+  "default_promotion_frozen": "n",
+  "promotion_allowed": ["q", "r", "b", "n"]
+}

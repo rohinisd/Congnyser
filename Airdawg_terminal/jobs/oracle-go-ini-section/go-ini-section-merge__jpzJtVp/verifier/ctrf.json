@@ -1,0 +1,140 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 13,
+            "passed": 12,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779358430.5903358,
+            "stop": 1779358542.391561
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::test_input_hashes_unchanged",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00098468100077298,
+                "start": 1779358430.6368425,
+                "stop": 1779358430.6528401,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py",
+                "trace": "def test_input_hashes_unchanged() -> None:\n        for rel, expected_hash in EXPECTED_INPUT_HASHES.items():\n            path = WORKSPACE / rel\n            assert path.is_file(), rel\n            actual = hashlib.sha256(path.read_bytes()).hexdigest()\n>           assert actual == expected_hash, rel\nE           AssertionError: SPEC.md\nE           assert '695694e9f71d...971b234ee2a45' == 'f48641f8f3cc...74b3b77c2d10f'\nE             \nE             - f48641f8f3cc342bb97b135ff21607f471ce11d1c55776ff55674b3b77c2d10f\nE             + 695694e9f71de8f49a70ae572cedc639a7e597da96275d4fcc1971b234ee2a45\n\n/tests/test_outputs.py:487: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0004933370000799187,
+                "start": 1779358430.6530726,
+                "stop": 1779358430.6541965,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_output_raw_sha256",
+                "status": "passed",
+                "duration": 0.0004838229997403687,
+                "start": 1779358430.654389,
+                "stop": 1779358430.6553605,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_canonical_root_hash",
+                "status": "passed",
+                "duration": 0.00032348900094802957,
+                "start": 1779358430.6555262,
+                "stop": 1779358430.6562026,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_top_level_keys",
+                "status": "passed",
+                "duration": 0.0002653940009622602,
+                "start": 1779358430.6563375,
+                "stop": 1779358430.6568644,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_keys_and_types",
+                "status": "passed",
+                "duration": 0.0002146560000255704,
+                "start": 1779358430.6570053,
+                "stop": 1779358430.6575723,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_vote_schema",
+                "status": "passed",
+                "duration": 0.0002154830017389031,
+                "start": 1779358430.6576931,
+                "stop": 1779358430.6582582,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_matches_independent_derivation",
+                "status": "passed",
+                "duration": 100.87828411199916,
+                "start": 1779358430.6583867,
+                "stop": 1779358542.3808532,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_stale_term_dropped_e_skip",
+                "status": "passed",
+                "duration": 0.0005195270005060593,
+                "start": 1779358542.381543,
+                "stop": 1779358542.3826544,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_field_hashes",
+                "status": "passed",
+                "duration": 0.0009413670013600495,
+                "start": 1779358542.382901,
+                "stop": 1779358542.3845468,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_weights_sum_to_one_per_ballot",
+                "status": "passed",
+                "duration": 0.000761264000175288,
+                "start": 1779358542.3868766,
+                "stop": 1779358542.3883162,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_format",
+                "status": "passed",
+                "duration": 0.00036802100112254266,
+                "start": 1779358542.3885453,
+                "stop": 1779358542.3895547,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_no_null_optional_keys",
+                "status": "passed",
+                "duration": 0.000423510999098653,
+                "start": 1779358542.3897617,
+                "stop": 1779358542.3907251,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            }
+        ]
+    }
+}

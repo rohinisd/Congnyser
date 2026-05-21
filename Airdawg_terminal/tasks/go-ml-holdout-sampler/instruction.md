@@ -1,0 +1,7 @@
+Audit the frozen ML cohort workspace at `/app/ml_holdout_lab/` into `/app/holdout_audit.json`. The workspace is read-only — do not add, remove, or rename any file under `/app/ml_holdout_lab/`; put scratch work under `/app/` or `/tmp/`.
+
+Implement in Go using the standard library under `/app` (for example `/app/main.go` with a `go.mod`). The Go toolchain is at `/usr/local/go/bin/go`; run `export PATH="/usr/local/go/bin:$PATH"` if needed. `/tests/` is not present during your run.
+
+Read `/app/ml_holdout_lab/SPEC.md` in full before writing code. It defines ingest from `cohorts/*.json`, the epoch fence, maintenance and stratum-suppression filters, duplicate merges with freeze-aware `last_wins_example_keys` overrides, linked-group union-find atomic units, largest-remainder stratified holdout targets from the exact rational `holdout_ratio`, pinned group overrides, and constrained group-aware holdout selection minimizing stratum target miss with priority and lex tie-breaks. Summary metrics include banker's-rounded `holdout_share` at four decimals.
+
+Write `/app/holdout_audit.json` as canonical UTF-8 JSON: two-space indentation, lexicographically sorted keys at every depth, `ensure_ascii=True`, and exactly one trailing newline. Top-level keys are exactly `assignments` and `summary`. Sort `assignments` by `(split, id)` where `split` is `holdout` before `train`. Summary `*_count` fields are JSON integers; mode and share fields are JSON strings.

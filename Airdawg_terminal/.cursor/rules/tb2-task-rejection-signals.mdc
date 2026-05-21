@@ -1,0 +1,407 @@
+---
+description: Task rejection signals — checklist of recurring patterns that get tasks bounced back during manual review
+globs: **/instruction.md, **/rubrics.txt, **/task.toml, **/tests/test.sh, **/environment/Dockerfile
+alwaysApply: false
+---
+
+# TB-2.0 Task Rejection Signals
+
+Checklist of recurring patterns that get TB-2.0 tasks bounced back during manual review. Hitting any of these signals is enough on its own to send the task back, regardless of how strong the rest of the submission is.
+
+## 1. Dockerfile must not install unused languages
+
+For a C/C++/Go/Rust task, do NOT `apt-get install python3` (or any other unrelated language) just because it's habit. Reviewers read an unrelated language install as "Python is a valid solution path" and reject the task as ambiguous.
+
+```dockerfile
+# ❌ BAD — C++ task installing python3 it never uses
+RUN apt-get install -y --no-install-recommends \
+        ca-certificates g++ make nlohmann-json3-dev python3
+
+# ✅ GOOD — only what the C++ build and the agent's runtime actually need
+RUN apt-get install -y --no-install-recommends \
+        ca-certificates g++ make nlohmann-json3-dev
+```
+
+The verifier installs its own Python via `uvx -p 3.13` (from **`tests/test.sh`** under Variant A, or from a Dockerfile-installed **`uv`** under Variant C — see `tb2-verifier-crash-safety.mdc`), so the system Python is not needed for the harness either.
+
+## 2. `environment/docs/` must not contain step-by-step agent guidance
+
+Reference docs that *describe semantics* (algorithms, schema fields, sort orders) are fine. Files that *walk the agent through the solution* are agent-guidance and get deleted on review.
+
+Heuristic: if a doc reads like "when X happens, do Y" with concrete recipes for the task's specific dataset, it is guidance. If it reads like a glossary or an algorithm description that any expert engineer in the domain would already know, it is reference.
+
+Survives review (kept as reference, not guidance):
+- `overview.md`, `output_format.md`, `<algorithm>_semantics.md`, `<topic>_rules.md`
+
+Gets deleted as guidance:
+- `edge_cases.md` enumerating corner-case rulings the agent should derive itself
+- `diagnostic_codes.md` re-listing a closed code set already in `instruction.md`
+
+## 3. `instruction.md` must NOT look LLM-generated
+
+Reviewers reject prompts that read as auto-generated spec documents:
+
+> instruction.md was generated using LLMs, which does not meet the requirement of this task edition. Rewrite the task using your own words and style, while keeping it concise within two paragraphs long.
+
+Hard rules (per `EC-Training-Docs/03 §5`):
+
+- **One sentence to three paragraphs maximum.** Two paragraphs is the sweet spot for medium / hard tasks.
+- **No emojis. Little markdown styling.** No headers, no tables, no bullet lists inside the prompt.
+- **Read like a human prompt to Claude Code / Cursor**, not like a spec document.
+
+LLM-style "tells" the reviewer flags:
+
+- Em-dashes (`—`) used parenthetically.
+- Words like "comprehensive", "robust", "leverage", "seamlessly".
+- Bullet lists with bold leading phrases ("**Output 1**: `foo.json` ...").
+- Python idioms leaking into non-Python tasks (e.g., saying `ensure_ascii=True` in a C++ task description).
+- Bolded "Note:" or "Important:" markers scattered through the prose.
+- Heavy parenthetical clauses.
+
+```markdown
+<!-- ❌ BAD - LLM style -->
+Implement a **comprehensive** link auditor — read `units.json` (the input
+data) and produce **six output files** (the audit results).
+- **Output 1**: `symbol_resolution.json` — contains symbols
+- **Output 2**: `unit_diagnostics.json` — contains diagnostics
+**Note:** Use `ensure_ascii=True` formatting.
+
+<!-- ✅ GOOD - human voice -->
+Build a deterministic C++17 tool that audits a synthetic ELF/COFF link step.
+Read `/app/data/units.json` and `/app/data/policy.json`, place your sources
+under `/app/src/`, compile to `/app/build/linkaudit`, and write six JSON
+outputs to `/app/output/`. Keep the JSON canonical (UTF-8, ASCII-only,
+two-space indent, sorted keys, trailing newline).
+```
+
+## 4. Don't pack everything into instruction.md when reference material exists in the container
+
+If the Dockerfile already copies `docs/`, `schemas/`, `examples/` into `/app/`, the instruction can name those paths once and let the agent consult them. Stuffing every algorithm rule and field name inline produces dense run-on prose reviewers flag.
+
+```markdown
+<!-- ✅ GOOD - delegates the long tail -->
+The supporting reference material is already in the container: `/app/docs/`
+explains every algorithm, `/app/schemas/` holds the JSON Schemas for the
+inputs and outputs, and `/app/examples/` shows minimal-input and
+sample-output JSON.
+```
+
+This keeps `instruction.md` under ~500 words while the agent still has every detail it needs at runtime.
+
+## 5. Do not give answers, give requirements
+
+From `EC-Training-Docs/03 §5.3` — these patterns auto-fail review:
+
+- Numbered "Step 1, Step 2, Step 3" walkthroughs of the solution.
+- "Detection guidance" sections describing how to spot the answer.
+- Explicit function signatures the agent must implement (`def foo(x: int) -> int`).
+- Specific magic numbers as the answer (`Set SO_RCVBUF to 262144`).
+- Bold markers highlighting individual answer-bearing facts.
+
+The instruction states *what* the program must do; the agent figures out *how*.
+
+## 6. Anti-cheating: live-reference is the gold standard
+
+`tests/test_outputs.py` should compute the expected answer from the input data at test time, not embed canned outputs. If you embed expected outputs as JSON literals, agents can game them.
+
+```python
+# ✅ GOOD - tests embed a reference implementation
+def test_symbol_resolution_match_reference(expected_outputs):
+    actual = load_json(SYMRES_PATH)
+    assert actual == expected_outputs["symbol_resolution"]
+# where expected_outputs is a fixture that runs _compute_symbol_resolution(...)
+# from the same /app/data inputs at test time.
+```
+
+Combine with: SHA-256 input hashes (so the agent can't mutate inputs), a "fresh-dir" test that re-runs the binary against a copied input set, and `tests/` not copied into the image.
+
+For the implementation-level gaps that reviewers find in submissions that *almost* implement this section (fail-open manifest checks, untested output files, missing rebuild-from-sources tests, production-grade answer keys leaked into `/app/examples/`, missing test docstrings, alt-policy modes only tested against the Python reference instead of the binary), see `tb2-anti-cheat-completeness.mdc`.
+
+## 7. Empirical pass rate must clear the difficulty band (May 2026 bands)
+
+The platform evaluates bands in order **HARD → MEDIUM → EASY** and stops at the first match. Always compute against the **best** of the two reference agents (`terminus-claude-opus-4-6`, `terminus-gpt5-2`) first; if HARD condition #1 fails, fall back to the **worst** model.
+
+| Band | Conditions (evaluated top-down, stop at first match) |
+|---|---|
+| **HARD** | (1) `accuracy_best ≤ 20%` — OR — (2) `accuracy_best > 20%` AND `accuracy_worst ≤ 20%` |
+| **MEDIUM** | (3) `20% < accuracy_worst ≤ 60%` |
+| **EASY** | (4) `60% < accuracy_worst ≤ 80%` (above 80% = rejected as trivial) |
+| _below floor_ | If 0/5 across BOTH agents the task is "unsolvable" and sent back |
+
+Worked example from the platform announcement:
+
+```
+terminus-claude-opus-4-6: 100.0% (5/5)  ← best
+terminus-gpt5-2:           20.0% (1/5)  ← worst
+
+HARD #1 fails (best=100%).
+HARD #2 passes (worst=20%).
+→ HARD.
+```
+
+**Python tasks must qualify as HARD** — landing in MEDIUM or EASY triggers `Difficulty: ❌ EASY - Requires at least HARD for python` regardless of other QC results.
+
+If both agents land at 0/5, the task is unsolvable by current frontier agents. The fix is almost always:
+
+1. Tighten ambiguous diagnostic / output-emission rules.
+2. Restate the most common agent misunderstanding inline (the "two semantic points worth restating" pattern).
+3. Lean on `/app/docs/` and `/app/schemas/` for the long-tail spec.
+
+For the opposite case (both agents 5/5 = trivial), see `tb2-difficulty-calibration.mdc`.
+
+## 8. Validation gate order before submission
+
+Run in this order, fix and re-run on any failure, never skip ahead:
+
+1. `harbor run --agent oracle -p <task>` → must be `reward = 1.0` (16/16 or whatever the test count is)
+2. Local QC: `validate.py check <task> -m openai/gpt-5.2` → all scored checks pass
+3. Real model 5-trial: `harbor run -a terminus-2 -m anthropic/claude-opus-4-6 -k 5 -n 5 -p <task>` → at least 1/5 reward=1.0 for hard, 1–4/5 for medium
+
+If oracle fails, the task is broken; do NOT proceed to QC or model runs.
+
+## 9. Common solvability blockers (debug checklist)
+
+When agents consistently reach 12–14 of N tests and stall on the same one, the instruction is usually missing a *unit-binding predicate* on a per-record output. Common patterns to check:
+
+- A diagnostic / status code emitted on the wrong "side" of a relation (e.g., on the loser of a tie-break instead of the winner, or on every defining unit instead of the chosen one). Spell out the binding side explicitly.
+- ODR-style record field names that the schema requires but the prose uses different names for. Either name the fields explicitly in `instruction.md` or rely on `schemas/*.schema.json` and reference that path.
+- Topological direction in graph outputs reversed (supplier-before-dependent vs dependent-before-supplier). Spell out which side of the edge is placed first.
+- A diagnostic emitted for a "no-op" event the spec treats as silent (e.g., a withdraw of a never-announced prefix incrementing counters but not producing log entries).
+
+These are not hints about the answer — they are negative-case clarifications of the spec's diagnostic rules, which is fair specification.
+
+## 10. `task.toml` tags must reflect actual algorithmic content
+
+Tags drive task discovery, dataset-balance dashboards, and reviewer expectations. An aspirational or copy-pasted tag that does not match what the task actually exercises gets flagged. Example: a task tagged `graph-algorithms` whose reference solver does no graph traversal, just hash-map reconciliation over events, will get the tag struck.
+
+```toml
+# ❌ BAD - "graph-algorithms" suggests SCC / Dijkstra / topo-sort; this
+#         task does linear-pass reconciliation only
+tags = ["c++", "event-sourcing", "ledger", "reconciliation", "audit", "graph-algorithms"]
+
+# ✅ GOOD - every tag is exercised by the reference solver
+tags = ["c++", "event-sourcing", "ledger", "reconciliation", "audit"]
+```
+
+Audit rule: for every tag in `task.toml`, point at the line of `tests/test_outputs.py` (or `solution/`) that exercises the concept. If you can't, strike the tag. Verifier-level constants ("c++", "bash") and domain framing ("event-sourcing", "reconciliation") earn their place by appearing in the build command or in the spec narrative respectively; algorithm tags ("scc", "dijkstra", "graph-algorithms", "dp", "sat") must point at a specific data-structure or traversal in the reference solver.
+
+### Tag count must land in `[3, 6]`
+
+In addition to content matching, the tag list length is bounded: fewer than 3 leaves the task under-discoverable, more than 6 dilutes the dashboard signal and reads as keyword-stuffing. Submissions with 7+ tags get bounced by the reviewer with the message *"declares N tags, which exceeds the allowed range of 3 to 6. Please trim to at most six tags, keeping the most descriptive ones."*
+
+```toml
+# ❌ BAD - 8 tags, two of them redundant
+tags = ["c++", "networking", "ipv4", "multicast", "igmp", "snooping", "deterministic-replay", "simulation"]
+
+# ✅ GOOD - 6 tags, every one a non-redundant content marker
+tags = ["c++", "networking", "multicast", "igmp", "snooping", "deterministic-replay"]
+```
+
+When trimming, drop:
+
+1. **Redundant tags** where one already implies the other (`ipv4` is implied by `igmp` + `multicast`; `simulation` is implied by `deterministic-replay`).
+2. **Aspirational algorithm tags** whose match in the reference solver is weak (per the audit rule above).
+3. **Generic framing words** (`software`, `engineering`, `programming`) before specific ones.
+
+Pre-submit one-liner:
+
+```bash
+python3 -c "import tomllib,sys; t=tomllib.load(open('task.toml','rb'))['metadata']['tags']; n=len(t); print(f'tags={n}: {t}'); sys.exit(0 if 3<=n<=6 else 1)" \
+  || echo "WARN: tags count out of [3,6] range"
+```
+
+## 11. `tests/test.sh` must NOT touch the network (May 2026)
+
+Since the `allow_internet = false` mandate, `tests/test.sh` runs in a fully network-blocked sandbox. The script MUST be a thin pytest wrapper over dependencies that `environment/Dockerfile` already installed. Any `apt-get`, `pip install`, `curl`, `wget`, `uv install`, or `uvx <pkg>` line that triggers a download is now a HARD failure mode — at best the call hangs until the verifier timeout, at worst the script exits before writing `/logs/verifier/reward.txt` and the platform synthesises a "verifier did not run" row.
+
+The minimal modern shape (matches `default-template/tests/test.sh`):
+
+```bash
+#!/bin/bash
+mkdir -p /logs/verifier
+
+# Defensive eager writes — Doc-06 crash-safety, kept because the WORKDIR
+# guard below still has an unwritten-reward path otherwise.
+echo 0 > /logs/verifier/reward.txt
+echo '{"version":"1.0.0","results":{"tool":{"name":"pytest"},"summary":{"tests":0,"passed":0,"failed":0,"skipped":0},"tests":[]}}' > /logs/verifier/ctrf.json
+
+if [ "$PWD" = "/" ]; then
+    echo "Error: No working directory set. Please set a WORKDIR in your Dockerfile before running this script."
+    exit 1
+fi
+
+python -m pytest -o cache_dir=/tmp/pytest_cache \
+  --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA
+RC=$?
+
+if [ "$RC" -eq 0 ]; then
+  echo 1 > /logs/verifier/reward.txt
+else
+  echo 0 > /logs/verifier/reward.txt
+fi
+
+exit "$RC"
+```
+
+The reciprocal Dockerfile must pre-install pytest, pytest-json-ctrf, plus any task-specific Python or system packages the tests import. See `terminus-project.mdc` "Verifier shape under `allow_internet = false`" for the canonical Dockerfile and the full forbidden-call list. The full crash-safety reasoning (eager writes, the WORKDIR-guard gap, optional `trap ensure_files EXIT` defence) is in `tb2-verifier-crash-safety.mdc`.
+
+Forbidden lines in `tests/test.sh` (each one alone is a rejection signal):
+
+```bash
+# ❌ all of these are now hard failures
+apt-get update            ;  apt-get install -y curl
+pip install something
+curl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh
+uv install pytest
+uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 pytest …   # ← old V2 canonical, now banned
+```
+
+Note: Harbor's `--retries` does NOT fix the crash-safety gaps. Doc-06 is graded against the static `test.sh` text, not against runtime retry stats. The patterns above also compose with `tb2-anti-cheat-completeness.mdc §4` (sha256sum hard-gate) when the Dockerfile pre-installs an external integrity-checked binary.
+
+## 12. Metadata, directory name, and test docstring must agree on difficulty
+
+A task whose `task.toml` says `difficulty = "hard"`, whose directory name ends in `-medium`, and whose `tests/test_outputs.py` opens with `"""Verifier suite for foo-medium."""` will be flagged for inconsistent metadata regardless of which of the three is "correct". Reviewers also cross-check `expert_time_estimate_min` and `junior_time_estimate_min` against the declared difficulty.
+
+The fix is empirical, not nominal: run the 5-trial Stage 3 harbor run from `tb2-prelaunch-checklist.mdc`, then set the difficulty per `EC-Training-Docs/03 §2.1` band:
+
+- Hard: ≤ 20% pass rate
+- Medium: 21–80%
+- Easy: > 80% (rejected entirely)
+
+Once the empirical band is decided, update **all three** sources in one pass:
+
+```bash
+# 1. task.toml
+rg -n '^difficulty\s*=' task.toml
+
+# 2. directory name (rename via git mv if needed; update all callers)
+basename "$PWD"
+
+# 3. tests/test_outputs.py docstring
+head -1 tests/test_outputs.py
+```
+
+The `expert_time_estimate_min` / `junior_time_estimate_min` fields should also fall in the band's typical range (medium ≈ 60–180 expert min, hard ≈ 180–360). If a reviewer asks to bump difficulty hard → medium or vice versa, ALL of these get touched, not just `task.toml`.
+
+## 13. `task.toml [environment]` must include `workdir` AND `allow_internet`
+
+The submission validator treats BOTH `[environment].workdir` and `[environment].allow_internet` as **required** fields. Submissions whose `task.toml` is missing either get flagged at the BUILD phase with messages like:
+
+> `[environment]` in `task.toml` is missing the required `workdir` field.
+
+> `Missing required field: environment.allow_internet (must be false)`
+
+The `allow_internet` literal must be `false` — it is not enough to omit a value and let it default; the static checker enforces the explicit `= false`. The canonical `workdir` value is `"/app"`, matching every Dockerfile's `WORKDIR /app` line and the `tests/test.sh` WORKDIR guard (`if [ "$PWD" = "/" ]; then exit 1; fi`). If the Dockerfile uses a different working directory, mirror that value here verbatim.
+
+```toml
+# ❌ BAD - missing workdir AND allow_internet
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 3072
+storage_mb = 10240
+
+# ❌ ALSO BAD - workdir present but allow_internet missing
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 3072
+storage_mb = 10240
+workdir = "/app"
+
+# ✅ GOOD - both required fields present, allow_internet literally false
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 3072
+storage_mb = 10240
+workdir = "/app"
+allow_internet = false
+```
+
+Pre-submit grep (both fields):
+
+```bash
+rg -nA8 '^\[environment\]' task.toml | rg -q '^workdir\s*=' \
+  || echo "WARN: task.toml [environment].workdir missing"
+rg -nA8 '^\[environment\]' task.toml | rg -q '^allow_internet\s*=\s*false' \
+  || echo "WARN: task.toml [environment].allow_internet missing or not literally false"
+```
+
+PowerShell equivalent (Windows authoring host):
+
+```powershell
+$env_block = (Get-Content task.toml -Raw) -split '\r?\n' `
+  | Select-String -Pattern '^\[environment\]' -Context 0,8
+$env_block.ToString() -match '(?m)^workdir\s*=' `
+  -or (Write-Warning 'task.toml [environment].workdir missing')
+$env_block.ToString() -match '(?m)^allow_internet\s*=\s*false' `
+  -or (Write-Warning 'task.toml [environment].allow_internet missing or not literally false')
+```
+
+The repo's `python tools/terminus-task-tools/terminus_zip.py preflight tasks/<name>` runs both checks automatically and prints `WARNING:` lines on the same `stderr` as the codebase-size mismatch warning.
+
+### Difficulty in `task.toml` must match the automated check
+
+Reviewers run an automated difficulty classifier against every submission. When `task.toml` declares `difficulty = "medium"` but the classifier returns `hard` (or vice versa), the mismatch is a separate rejection signal from §7's empirical pass-rate band. Align `task.toml difficulty`, the directory-name suffix (`-medium` / `-hard`), the `tests/test_outputs.py` opening docstring, and the time-estimate fields in one pass; see `tb2-difficulty-calibration.mdc` for the calibration heuristic.
+
+When this fires, fix it via the four-source alignment (toml difficulty, directory name suffix, docstring, time estimates) — patching the toml field alone leaves three other artifacts disagreeing, which is itself a separate rejection signal.
+
+## 14. No runtime dependency installation in `tests/test.sh` (May 2026)
+
+Since the platform now declares `allow_internet = false` at the sandbox level, any line in `tests/test.sh` that fetches a package or binary from the network is rejected on two axes: (a) a static CI pattern match flags the forbidden call, and (b) at runtime the network is blocked so the call hangs or fails before reaching pytest. Symptom from the platform UI: a green build but every trial reports "verifier did not run" or a synthetic 0 reward — masking the real grading signal entirely.
+
+The complete forbidden list (each one is a rejection signal on its own):
+
+| Forbidden line | Why it ran in older tasks | Where to move it |
+|---|---|---|
+| `apt-get update` / `apt-get install -y curl` | bootstrapping `curl` for the uv installer | move to `environment/Dockerfile` apt block |
+| `curl -LsSf https://astral.sh/uv/0.9.5/install.sh \| sh` | installing uv at verifier time | drop — use `python -m pip install` in Dockerfile |
+| `source $HOME/.local/bin/env` | adding uv to PATH | drop — uv is no longer needed |
+| `uvx -p 3.13 -w pytest==8.4.1 -w pytest-json-ctrf==0.3.5 pytest …` | the old V2 canonical test.sh line | replace with `python -m pytest …` after pre-installing pytest in Dockerfile |
+| `pip install <pkg>` | task-specific Python deps | move the package to `python -m pip install` line in Dockerfile |
+| `wget https://…` | downloading datasets / binaries | pre-bake into Dockerfile or commit under `environment/` |
+| `npm install` / `cargo install` / `go install` | runtime tool install | move to Dockerfile RUN block |
+| `gh auth login` / any other login step | external service | not allowed; restructure the task to avoid external services |
+
+Pre-submit grep:
+
+```bash
+rg -nE 'apt-get (update|install)|^\s*pip install|python -m pip install|curl |wget |uv install|uvx |npm install|cargo install|go install' tests/test.sh \
+  && echo "WARN: tests/test.sh contains a forbidden runtime install line"
+```
+
+PowerShell equivalent:
+
+```powershell
+Select-String -Path tests/test.sh -Pattern '(apt-get (update|install))|(^\s*pip install)|(python -m pip install)|(curl )|(wget )|(uv install)|(uvx )|(npm install)|(cargo install)|(go install)'
+```
+
+`tools/terminus-task-tools/terminus_zip.py preflight tasks/<name>` runs both this check and the §13 `[environment]` field check automatically; see that tool for the canonical machine-checkable wording.
+
+The Doc-06 crash-safety pattern (eager `echo 0 > reward.txt`, optional `ensure_files` trap) survives the migration — it just no longer needs to wrap an apt+curl+uv bootstrap. The canonical minimal post-migration `test.sh` is in §11 and in `default-template/tests/test.sh`.
+
+## Related focused rules
+
+This master checklist composes with the focused rules:
+
+- `tb2-rubric-must-match-task.mdc`, `tb2-rubric-point-budget.mdc` — rubric quality
+- `tb2-instruction-spec-consistency.mdc`, `tb2-instruction-must-cover-test-assertions.mdc`, `tb2-domain-term-semantics.mdc`, `tb2-instruction-no-hint-phrasing.mdc` — instruction.md quality (four failure modes)
+- `tb2-submission-hygiene.mdc` — cruft, plus dual-copy `*-revised/` task layouts
+- `tb2-static-checks-pipeline.mdc` — CodeBuild pre-review gate
+- `tb2-difficulty-calibration.mdc` — difficulty miscalibration in both directions
+- `tb2-canonical-json-serializer.mdc` — byte-layout consistency across instruction.md, examples/, schemas/
+- `tb2-per-test-failure-diagnosis.mdc` — localized spec gap detection from per-test eval results
+- `tb2-anti-cheat-completeness.mdc` — implementation gaps in §6's anti-cheat layer
+- `tb2-verifier-crash-safety.mdc` — full `tests/test.sh` shape behind §11 (Doc-06)
+- `tb2-prelaunch-checklist.mdc` — Stage-by-stage local gating before submit
+
+## Origin
+
+Distilled from recurring manual-reviewer feedback patterns:
+
+- §11 (Doc-06 crash-safety) — surfaced repeatedly when a runtime flake leaves `/logs/verifier/reward.txt` unwritten and the platform synthesises a "verifier did not run" row.
+- §12 (difficulty alignment) — flagged across multiple reviews where the `-medium` / `-hard` directory suffix, `task.toml difficulty` field, test-suite docstring, and time-estimate fields disagreed in pairs or triples.
+- §13 (task.toml field completeness) — first observed when a missing `[environment].workdir` field combined with a `difficulty` mismatch produced two independent rejection signals in one review pass. Later expanded after the platform also began enforcing `[environment].allow_internet` (literally `false`) with the BUILD-phase message `Missing required field: environment.allow_internet (must be false)`. The lesson generalises: every field the validator parses needs to be present AND consistent with the other four artifacts that mirror it.
+- §14 (no runtime installs in `tests/test.sh`) — added after the May 2026 platform announcement that introduced `allow_internet = false` as a runtime guarantee, not just a task.toml flag. The old V2 canonical test.sh (`apt-get install -y curl` + `curl … | sh` + `uvx -p 3.13 -w pytest pytest …`) is now a hard failure on three axes: the static checker flags the forbidden calls, the runtime network is blocked so the curl hangs, and Doc-06 still expects `/logs/verifier/reward.txt` to exist. All three are repaired by moving deps into `environment/Dockerfile` and shrinking `tests/test.sh` to a `python -m pytest` invocation.
+- §7 (difficulty bands rewrite) — replaced the simple `≤20% / 21-80% / >80%` thresholds with the May 2026 ordered HARD → MEDIUM → EASY classifier (best-model condition first, then worst-model fallback). The motivating change: a task where the best model scores 100% used to read as "easy" under the simple band even when the worst model scored 20%; under the new bands it correctly classifies as HARD via condition #2.

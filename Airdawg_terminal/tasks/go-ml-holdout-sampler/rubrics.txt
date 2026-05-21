@@ -1,0 +1,43 @@
+Agent reads `/app/ml_holdout_lab/SPEC.md` in full before emitting JSON, +2
+
+Agent writes `/app/holdout_audit.json` with exactly two sorted top-level keys (`assignments`, `summary`), +3
+
+Agent encodes the report with two-space indentation, sorted keys at every object depth, ensure_ascii=True, and a single trailing newline, +3
+
+Agent ingests all `cohorts/*.json` files in lexicographic path order and sets `cohort_file_count` / `records_ingested_count` accordingly, +2
+
+Agent applies the epoch fence before maintenance and stratum-suppression filters, +3
+
+Agent merges duplicate `example_key` rows with freeze-first order except keys listed in `last_wins_example_keys`, +3
+
+Agent builds atomic units with union-find over `linked_groups` so linked group ids cannot split across splits, +3
+
+Agent computes per-stratum holdout targets via largest-remainder allocation from the exact rational `holdout_ratio`, +3
+
+Agent honors `force_holdout_groups` and `force_train_groups` pins before constrained selection, +3
+
+Agent selects unpinned holdout units minimizing stratum target miss then holdout priority sum then lex leader ids, +3
+
+Agent emits `holdout_share` as a four-decimal banker's-rounded string over eligible survivors, +2
+
+Agent emits `linked_member_ids` only when an atomic unit spans multiple distinct group ids, +2
+
+Agent omits `linked_member_ids` entirely on single-group units, +2
+
+Agent emits `merge_loser_ids` and `merge_runner_up_id` on contested duplicate merges, +2
+
+Agent omits merge attribution keys on uncontested survivors, +2
+
+Agent emits `pin_reason` only on rows whose unit was force-pinned, +2
+
+Agent never emits optional attribution keys as null or empty sentinels, +2
+
+Agent applies maintenance filter after epoch fence instead of before, -5
+
+Agent splits a linked atomic unit across train and holdout, -5
+
+Agent uses float intermediates for `holdout_share` instead of exact rational banker's rounding, -3
+
+Agent ignores largest-remainder tie order and mis-allocates stratum holdout targets, -3
+
+Agent fabricates records, groups, or strata not present in the frozen workspace, -5

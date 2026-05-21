@@ -1,0 +1,60 @@
+{
+    "schema_version": 1,
+    "created_at": "2026-05-21T10:32:41.642372Z",
+    "harbor": {
+        "version": "0.7.0",
+        "is_editable": false
+    },
+    "invocation": [
+        "harbor",
+        "run",
+        "-a",
+        "oracle",
+        "-p",
+        "./tasks/bash-auditd-path-audit",
+        "--job-name",
+        "oracle-bash-auditd"
+    ],
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileEmptyError",
+            "VerifierTimeoutError",
+            "RewardFileNotFoundError",
+            "VerifierOutputParseError",
+            "AgentTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "task": {
+                "name": "bash-auditd-path-audit",
+                "type": "local",
+                "digest": "sha256:e46f1c7d86e90e1baaa1656341585a42b5d75da29e33bb9b96db1439f0b1446b",
+                "path": "tasks/bash-auditd-path-audit"
+            },
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "kwargs": {},
+                "env": {}
+            },
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "suppress_override_warnings": false,
+                "env": {},
+                "kwargs": {}
+            },
+            "verifier": {
+                "env": {},
+                "disable": false
+            }
+        }
+    ]
+}

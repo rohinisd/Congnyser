@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.ruff_cache/
+
+# Junk files at Projects root
+=3.12*
+*.pyc
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.local
+
+# Temp / local extract
+cloud-iam-extract-temp/
+Downloads/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+node_modules/
+
+# Nested repo git metadata (tracked as normal files via parent init)
+# Airdawg_terminal/.git is moved aside during initial push setup

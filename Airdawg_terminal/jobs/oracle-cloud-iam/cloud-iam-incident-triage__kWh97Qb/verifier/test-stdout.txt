@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 52 items
+
+../tests/test_outputs.py ......F........................................ [ 90%]
+.....                                                                    [100%]
+
+=================================== FAILURES ===================================
+___________ TestInputIntegrity.test_input_checksum_matches_baseline ____________
+
+self = <test_outputs.TestInputIntegrity object at 0x7936f5ee6d50>
+
+    def test_input_checksum_matches_baseline(self):
+        """The input files must match the locked fixture checksum."""
+>       assert _input_checksum() == EXPECTED_INPUT_SHA256
+E       AssertionError: assert '2c39e503ffd5...9ccd013e7d9ec' == '8d801221ecce...4418a8034dad0'
+E         
+E         - 8d801221eccea6321f65028969e50f76840a8375ebd1a8635484418a8034dad0
+E         + 2c39e503ffd52a978ac3a150ad7608b1391a5db1a1af3d3d1ac9ccd013e7d9ec
+
+/tests/test_outputs.py:359: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestReportStructure::test_report_exists
+PASSED ../tests/test_outputs.py::TestReportStructure::test_report_is_json_object
+PASSED ../tests/test_outputs.py::TestReportStructure::test_required_top_level_keys
+PASSED ../tests/test_outputs.py::TestReportStructure::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestReportStructure::test_go_source_under_app
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_checksum_format
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_value_matches
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_transitive_nested_groups_are_expanded
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_cycle_groups_do_not_loop_and_still_apply
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_expired_groups_are_excluded
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_nested_outer_and_inner_groups_both_active
+PASSED ../tests/test_outputs.py::TestNormalizedPrincipals::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_value_matches
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_access_decisions_are_sorted
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_priority_deny_beats_expired_legacy_grant
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_session_age_condition_blocks_old_shadow_session
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_ticket_condition_allows_ticketed_breakglass_session
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_policy_id_tiebreak_beats_filename_order
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_segmented_resource_requires_segment_role
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_disabled_user_is_denied_before_policy_matching
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_via_groups_empty_for_star_principal
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_via_groups_empty_for_user_principal
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_via_groups_lists_only_matched_group_principal
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_via_groups_nested_membership_still_only_inner_principal
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_mfa_required_on_policy_group_skips_allow_without_mfa
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_allowed_teams_skips_policy_when_identity_team_not_listed
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_allowed_teams_allows_when_identity_team_is_listed
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_min_session_age_skips_older_priority_policy_then_falls_through
+PASSED ../tests/test_outputs.py::TestAccessDecisions::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestReachablePrivileges::test_value_matches
+PASSED ../tests/test_outputs.py::TestReachablePrivileges::test_breakglass_privileges_reach_segmented_vault
+PASSED ../tests/test_outputs.py::TestReachablePrivileges::test_denied_segmented_decrypt_is_not_reachable
+PASSED ../tests/test_outputs.py::TestReachablePrivileges::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_value_matches
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_active_findings_exclude_suppressed_vault_write
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_critical_severity_for_high_sensitivity_resources
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_resource_links_raise_reports_write_severity
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_expired_resource_links_do_not_control_severity
+PASSED ../tests/test_outputs.py::TestEscalationPaths::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestSuppressedFindings::test_value_matches
+PASSED ../tests/test_outputs.py::TestSuppressedFindings::test_active_exception_preserves_suppressed_row
+PASSED ../tests/test_outputs.py::TestSuppressedFindings::test_expired_exception_does_not_suppress_bob
+PASSED ../tests/test_outputs.py::TestSuppressedFindings::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestOwnerAlerts::test_value_matches
+PASSED ../tests/test_outputs.py::TestOwnerAlerts::test_owner_alerts_route_only_active_findings
+PASSED ../tests/test_outputs.py::TestOwnerAlerts::test_alerts_are_sorted_by_owner
+PASSED ../tests/test_outputs.py::TestOwnerAlerts::test_expected_value_matches_report
+PASSED ../tests/test_outputs.py::TestSummary::test_value_matches
+PASSED ../tests/test_outputs.py::TestSummary::test_required_summary_keys
+PASSED ../tests/test_outputs.py::TestSummary::test_counts_match_report_fields
+PASSED ../tests/test_outputs.py::TestSummary::test_expected_value_matches_report
+FAILED ../tests/test_outputs.py::TestInputIntegrity::test_input_checksum_matches_baseline
+========================= 1 failed, 51 passed in 0.17s =========================

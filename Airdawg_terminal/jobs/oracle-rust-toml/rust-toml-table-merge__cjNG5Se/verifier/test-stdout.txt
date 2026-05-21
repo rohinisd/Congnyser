@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 16 items
+
+../tests/test_outputs.py ................                                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_input_tree_hashes
+PASSED ../tests/test_outputs.py::test_report_exists_and_top_level_keys
+PASSED ../tests/test_outputs.py::test_report_canonical_bytes
+PASSED ../tests/test_outputs.py::test_field_hashes
+PASSED ../tests/test_outputs.py::test_reference_matches_report
+PASSED ../tests/test_outputs.py::test_summary_key_set
+PASSED ../tests/test_outputs.py::test_chart_outcomes_sorted_and_status_values
+PASSED ../tests/test_outputs.py::test_ok_rows_have_leaf_arrays
+PASSED ../tests/test_outputs.py::test_deprecated_dropped_fixture
+PASSED ../tests/test_outputs.py::test_suppressed_fixture
+PASSED ../tests/test_outputs.py::test_cycle_member_fixture
+PASSED ../tests/test_outputs.py::test_tag_disabled_metrics_fixture
+PASSED ../tests/test_outputs.py::test_gateway_coalesce_timeout_fixture
+PASSED ../tests/test_outputs.py::test_mutex_eviction_lib_a_fixture
+PASSED ../tests/test_outputs.py::test_profile_excludes_debug_platform_fixture
+PASSED ../tests/test_outputs.py::test_experimental_layer_dropped_count
+============================== 16 passed in 0.29s ==============================

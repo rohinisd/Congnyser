@@ -1,0 +1,221 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 22,
+            "passed": 22,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779352883.3451953,
+            "stop": 1779352883.427256
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged",
+                "status": "passed",
+                "duration": 0.000715341001523484,
+                "start": 1779352883.3722906,
+                "stop": 1779352883.373661,
+                "retries": 25,
+                "file_path": "tests/test_outputs.py",
+                "tags": [
+                    "parametrize::rel::['MANIFEST.json', 'NOTES.md', 'SPEC.md', 'control/README.txt', 'control/maintenance.flag', 'events/event_log.json', 'lab_revision.txt', 'policies.json', 'pool_state.json', 'replicas/01-alpha.json', 'replicas/02-beta.json', 'replicas/03-gamma.json', 'replicas/04-delta.json', 'replicas/05-epsilon.json', 'replicas/06-zeta.json', 'replicas/07-eta.json', 'replicas/08-iota.json', 'replicas/09-kappa.json', 'replicas/10-lambda.json', 'replicas/11-mu.json', 'replicas/12-nu.json', 'replicas/13-tau.json', 'schemas/policies.schema.json', 'schemas/replica-row.schema.json', 'schemas/summary.schema.json', 'zones.json']"
+                ]
+            },
+            {
+                "name": "tests/test_outputs.py::TestGoBuildArtifact::test_src_dir_has_go_sources",
+                "status": "passed",
+                "duration": 0.00032592200022918405,
+                "start": 1779352883.4028728,
+                "stop": 1779352883.403845,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestGoBuildArtifact::test_binary_exists",
+                "status": "passed",
+                "duration": 0.00021629999992001103,
+                "start": 1779352883.4039617,
+                "stop": 1779352883.404833,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestOutputPresence::test_audit_file_exists_only_output",
+                "status": "passed",
+                "duration": 0.00039784500040696,
+                "start": 1779352883.4049485,
+                "stop": 1779352883.4060948,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestOutputPresence::test_audit_canonical_bytes",
+                "status": "passed",
+                "duration": 0.00023458600026060594,
+                "start": 1779352883.406209,
+                "stop": 1779352883.4069052,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestOutputPresence::test_audit_matches_python_canonical_serializer",
+                "status": "passed",
+                "duration": 0.0003248210005040164,
+                "start": 1779352883.407036,
+                "stop": 1779352883.4078565,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestOutputFragments::test_effective_primaries_fragment",
+                "status": "passed",
+                "duration": 0.0002574049995018868,
+                "start": 1779352883.4079814,
+                "stop": 1779352883.408918,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestOutputFragments::test_summary_fragment",
+                "status": "passed",
+                "duration": 0.00023453999983757967,
+                "start": 1779352883.4090393,
+                "stop": 1779352883.4099278,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestSummaryCounts::test_summary_keys_exact",
+                "status": "passed",
+                "duration": 0.00021353100055421237,
+                "start": 1779352883.4100509,
+                "stop": 1779352883.411047,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestSummaryCounts::test_summary_pinned_totals",
+                "status": "passed",
+                "duration": 0.0002113230002578348,
+                "start": 1779352883.4111629,
+                "stop": 1779352883.4119086,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_rows_sorted_by_shard_id",
+                "status": "passed",
+                "duration": 0.00023190100000647362,
+                "start": 1779352883.412025,
+                "stop": 1779352883.4129791,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_quorum_failed_shards_absent",
+                "status": "passed",
+                "duration": 0.00023595400034537306,
+                "start": 1779352883.413106,
+                "stop": 1779352883.413738,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_gamma_promotion_applied",
+                "status": "passed",
+                "duration": 0.00023979499928827863,
+                "start": 1779352883.4138603,
+                "stop": 1779352883.4147708,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_only_gamma_has_promotion_event_id",
+                "status": "passed",
+                "duration": 0.0003268919999754871,
+                "start": 1779352883.414892,
+                "stop": 1779352883.4160197,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_alpha_demotion_routes_to_alpha_r2",
+                "status": "passed",
+                "duration": 0.00021631399977195542,
+                "start": 1779352883.4161432,
+                "stop": 1779352883.4171,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_priority_tiebreak_eta",
+                "status": "passed",
+                "duration": 0.00020878199939033948,
+                "start": 1779352883.4172192,
+                "stop": 1779352883.4181244,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_priority_tiebreak_zeta",
+                "status": "passed",
+                "duration": 0.00021475099947565468,
+                "start": 1779352883.4182396,
+                "stop": 1779352883.4191718,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_row_required_keys_sorted_on_disk",
+                "status": "passed",
+                "duration": 0.00022689099932904355,
+                "start": 1779352883.4192991,
+                "stop": 1779352883.4200845,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_epsilon_quorum_via_quorum_zone",
+                "status": "passed",
+                "duration": 0.00020848299936915282,
+                "start": 1779352883.4202073,
+                "stop": 1779352883.4209657,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_tau_region_tiebreak_beats_replica_id",
+                "status": "passed",
+                "duration": 0.0002056499997706851,
+                "start": 1779352883.4210815,
+                "stop": 1779352883.4218903,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestEffectivePrimaries::test_distinct_zone_count_is_region_cardinality",
+                "status": "passed",
+                "duration": 0.00022660099966742564,
+                "start": 1779352883.422007,
+                "stop": 1779352883.4227116,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestBinaryEnvPaths::test_custom_env_paths",
+                "status": "passed",
+                "duration": 0.0035190220005461015,
+                "start": 1779352883.422838,
+                "stop": 1779352883.4268234,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 16 items
+
+../tests/test_outputs.py ................                                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestGoBuildArtifact::test_src_dir_has_go_sources
+PASSED ../tests/test_outputs.py::TestGoBuildArtifact::test_binary_exists
+PASSED ../tests/test_outputs.py::test_input_hashes_unchanged
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_output_raw_sha256
+PASSED ../tests/test_outputs.py::test_canonical_root_hash
+PASSED ../tests/test_outputs.py::test_top_level_keys
+PASSED ../tests/test_outputs.py::test_summary_keys_and_types
+PASSED ../tests/test_outputs.py::test_effective_vote_schema
+PASSED ../tests/test_outputs.py::test_matches_independent_derivation
+PASSED ../tests/test_outputs.py::test_summary_collision_counters
+PASSED ../tests/test_outputs.py::test_stale_term_dropped_e_skip
+PASSED ../tests/test_outputs.py::test_field_hashes
+PASSED ../tests/test_outputs.py::test_effective_weights_sum_to_one_per_ballot
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_format
+PASSED ../tests/test_outputs.py::test_no_null_optional_keys
+======================== 16 passed in 75.51s (0:01:15) =========================

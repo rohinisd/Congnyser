@@ -1,0 +1,16 @@
+Agent reads /app/spectral_lab/SPEC.md fully before writing Go code, +2
+Agent writes /app/spectral_audit.json with exactly six lex-sorted top-level keys and no others, +3
+Agent encodes the report with two-space indentation, sorted keys at every depth, and no trailing newline after the root brace, +3
+Agent applies round-half-to-even at each documented round3 step on computed values (not on formatted JSON text), +3
+Agent selects the highest-priority matching adjustment profile with lex-min profile_id tie-break, +2
+Agent assigns bands from analysis wavelength with inclusive upper bound only on the global max_nm band, +3
+Agent suppresses invalid-calibration window readings with highest precedence while preserving them in normalized_readings and suppressed_readings, +3
+Agent computes band_summaries mean_wavelength as drift-weighted and mean_intensity as arithmetic mean over active readings only, +2
+Agent emits drift_windows only when both candidate and reference band_summaries rows are stable, +3
+Agent stores outlier residual as signed round3(analysis_intensity - reference_intensity), never abs-gapped or abs(residual), +3
+Agent emits profile_tie_count only when adjustment_profile is set and top_tier_match_count is at least 2, +2
+Agent omits inapplicable optional keys entirely rather than emitting null or empty placeholders, +2
+Agent modifies any byte under /app/spectral_lab/ including SPEC.md, -5
+Agent uses half-up rounding or formats midpoint decimals like 0.463 for 0.4625, -5
+Agent includes suppressed readings in band_summaries drift_windows or outlier_events, -5
+Agent gates outliers or drift on corrected wavelength instead of analysis wavelength, -4

@@ -1,0 +1,21 @@
+{
+  "mutex_optional": [
+    [
+      "lib-a.opt-x",
+      "lib-a.opt-y"
+    ]
+  ],
+  "optional_capacity": {
+    "lib-a": 1,
+    "lib-metrics": 1
+  },
+  "require_optional_chain": [
+    [
+      "lib-storage.lib-cache",
+      "lib-cache.lib-storage"
+    ]
+  ],
+  "suppress_crates": [
+    "lib-b"
+  ]
+}

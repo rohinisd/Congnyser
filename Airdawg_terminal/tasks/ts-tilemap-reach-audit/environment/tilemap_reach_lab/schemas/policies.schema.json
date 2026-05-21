@@ -1,0 +1,6 @@
+{
+  "required": [
+    "collectible_cap"
+  ],
+  "type": "object"
+}

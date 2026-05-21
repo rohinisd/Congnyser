@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 26 items
+
+../tests/test_outputs.py ..........................                      [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_tree_checksum
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_slice_file_count_matches_glob
+PASSED ../tests/test_outputs.py::TestReportShape::test_output_canonical_hash
+PASSED ../tests/test_outputs.py::TestReportShape::test_top_level_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_summary_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestReportShape::test_field_hashes
+PASSED ../tests/test_outputs.py::TestFilters::test_experimental_dropped_under_maintenance
+PASSED ../tests/test_outputs.py::TestFilters::test_tag_suppressed_count
+PASSED ../tests/test_outputs.py::TestMerge::test_last_wins_slice_backup_daily
+PASSED ../tests/test_outputs.py::TestMerge::test_last_wins_slice_metrics_hourly
+PASSED ../tests/test_outputs.py::TestMerge::test_freeze_first_roll_hourly
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_reference_equivalence
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_constrained_evicted_count_positive
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_evicted_depth_share_format
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_depth_bucket_cap_enforced
+PASSED ../tests/test_outputs.py::TestAttribution::test_sibling_collision_partner_on_worker_a
+PASSED ../tests/test_outputs.py::TestAttribution::test_depth_orphan_on_padding
+PASSED ../tests/test_outputs.py::TestAttribution::test_no_null_optional_keys
+PASSED ../tests/test_outputs.py::TestTreeIntegrity::test_tree_orphan_count_positive
+PASSED ../tests/test_outputs.py::TestTreeIntegrity::test_tree_cycle_count_positive
+PASSED ../tests/test_outputs.py::TestDelegatePressure::test_delegate_inactive_zero_total
+PASSED ../tests/test_outputs.py::TestDelegatePressure::test_would_pressure_for_delegate_target_when_active
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_slice_sort_order
+PASSED ../tests/test_outputs.py::TestRowShape::test_row_required_keys
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_share_six_decimals
+============================== 26 passed in 3.98s ==============================

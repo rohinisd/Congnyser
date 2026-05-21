@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 87 items
+
+../tests/test_outputs.py ............................................... [ 54%]
+........................................                                 [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_required_top_level_keys
+PASSED ../tests/test_outputs.py::test_input_tree_checksum
+PASSED ../tests/test_outputs.py::test_field_hashes
+PASSED ../tests/test_outputs.py::test_rederived_report_matches_agent_output
+PASSED ../tests/test_outputs.py::test_summary_required_keys
+PASSED ../tests/test_outputs.py::test_summary_integer_fields_are_ints_not_bool
+PASSED ../tests/test_outputs.py::test_summary_counts_consistent
+PASSED ../tests/test_outputs.py::test_summary_mode_strings
+PASSED ../tests/test_outputs.py::test_effective_lots_sorted_key
+PASSED ../tests/test_outputs.py::test_effective_route_required_keys
+PASSED ../tests/test_outputs.py::test_canonical_serialization
+PASSED ../tests/test_outputs.py::test_maintenance_filter_excludes_archived_lots
+PASSED ../tests/test_outputs.py::test_sector_suppression_excludes_named_sectors
+PASSED ../tests/test_outputs.py::test_capacity_constraint_satisfied_for_every_sector
+PASSED ../tests/test_outputs.py::test_chain_integrity_satisfied
+PASSED ../tests/test_outputs.py::test_constrained_eviction_is_minimum_cardinality_against_brute_force
+PASSED ../tests/test_outputs.py::test_constrained_evicted_count_matches_lower_bound_with_chain_and_hedge
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_is_string_with_two_decimals
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_live_fixture_value
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_consistent_with_constrained_count
+PASSED ../tests/test_outputs.py::test_constrained_eviction_specific_survivors_lock
+PASSED ../tests/test_outputs.py::test_ingest_and_post_filter_collision_counts
+PASSED ../tests/test_outputs.py::test_multi_file_ingest_preserves_order
+PASSED ../tests/test_outputs.py::test_effective_weight_is_six_decimal_string
+PASSED ../tests/test_outputs.py::test_effective_weight_per_account_sums_to_one
+PASSED ../tests/test_outputs.py::test_freeze_first_wins_synthetic
+PASSED ../tests/test_outputs.py::test_freeze_differs_from_last_wins_synthetic
+PASSED ../tests/test_outputs.py::test_freeze_overridden_by_rebalance_synthetic
+PASSED ../tests/test_outputs.py::test_rebalance_engaged_maintenance_on_inverts_priority_synthetic
+PASSED ../tests/test_outputs.py::test_constrained_eviction_no_caps_no_chains_keeps_everything_synthetic
+PASSED ../tests/test_outputs.py::test_constrained_eviction_chain_with_missing_child_forces_parent_eviction_synthetic
+PASSED ../tests/test_outputs.py::test_constrained_eviction_minimum_cardinality_beats_greedy_synthetic
+PASSED ../tests/test_outputs.py::test_constrained_eviction_lex_min_tiebreak_synthetic
+PASSED ../tests/test_outputs.py::test_constrained_eviction_priority_sum_tiebreak_synthetic
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_zero_when_only_chain_forced_synthetic
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_one_when_only_capacity_forced_synthetic
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_mixed_partition_synthetic
+PASSED ../tests/test_outputs.py::test_evicted_capacity_share_banker_rounding_half_tie
+PASSED ../tests/test_outputs.py::test_constrained_eviction_matches_brute_force_on_random_small_inputs
+PASSED ../tests/test_outputs.py::test_hedge_mutex_dormant_when_one_endpoint_outside_winners
+PASSED ../tests/test_outputs.py::test_hedge_mutex_active_pair_drops_one_by_priority_sum_tiebreak
+PASSED ../tests/test_outputs.py::test_hedge_mutex_triple_chain_creates_independent_set
+PASSED ../tests/test_outputs.py::test_hedge_mutex_self_pair_is_ignored
+PASSED ../tests/test_outputs.py::test_hedge_mutex_interaction_with_chain
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_present_on_live_e_f
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_absent_when_partner_outside_winners
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_absent_when_no_hedge_pair
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_unordered_pair_either_direction_synthetic
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_lex_min_when_multiple_excluded_partners_synthetic
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_omitted_when_partner_outside_winners_synthetic
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_self_pair_is_ignored_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_o_admin2
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_west_pool_survivors
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_absent_on_core_pool_survivor_o_m2
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_ap_pool_survivors
+PASSED ../tests/test_outputs.py::test_hedge_partner_id_present_on_live_ap_pool_survivors
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_matches_reference_on_live_fixture
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_byte_level_omission_count
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_absent_when_no_pair_orphans_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_absent_when_partner_in_different_sector_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_lex_min_when_multiple_orphans_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_does_not_fire_on_capacity_forced_eviction_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_does_not_fire_on_hedge_forced_eviction_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_and_hedge_partner_id_coexist_on_same_row_synthetic
+PASSED ../tests/test_outputs.py::test_pair_orphan_sector_id_omitted_for_orphaned_parent_itself_synthetic
+PASSED ../tests/test_outputs.py::test_banker_rounding_half_tie_to_even_synthetic
+PASSED ../tests/test_outputs.py::test_banker_rounding_pipeline_synthetic
+PASSED ../tests/test_outputs.py::test_weight_zero_total_yields_zero_synthetic
+PASSED ../tests/test_outputs.py::TestMergeLoserIds::test_live_fixture_reference_match
+PASSED ../tests/test_outputs.py::TestMergeLoserIds::test_live_archive_triple_collision
+PASSED ../tests/test_outputs.py::TestMergeLoserIds::test_runner_up_equals_first_loser
+PASSED ../tests/test_outputs.py::TestMergeLoserIds::test_synthetic_uncontested_omits_array
+PASSED ../tests/test_outputs.py::TestFreezeOverrides::test_live_fixture_archive_last_wins
+PASSED ../tests/test_outputs.py::TestFreezeOverrides::test_synthetic_override_last_wins
+PASSED ../tests/test_outputs.py::TestFreezeOverrides::test_synthetic_non_override_stays_freeze_first
+PASSED ../tests/test_outputs.py::TestFreezeOverrides::test_rebalance_ignores_freeze_override
+PASSED ../tests/test_outputs.py::test_merge_contested_group_count_matches_reference
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_live_fixture_reference_match
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_live_fixture_freeze_contest_winner
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_emitted_values_are_non_empty_strings
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_omission_is_byte_level
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_emitted_count_matches_reference
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_synthetic_uncontested_omits_key
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_synthetic_contested_emits_lex_min_loser
+PASSED ../tests/test_outputs.py::TestMergeRunnerUpId::test_disjoint_keyspace_from_other_conditionals
+PASSED ../tests/test_outputs.py::test_agent_binary_is_elf_or_skipped_for_source_solutions
+PASSED ../tests/test_outputs.py::test_report_is_byte_identical_on_two_consecutive_runs
+======================== 87 passed in 130.93s (0:02:10) ========================

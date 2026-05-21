@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.1, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 24 items
+
+../tests/test_outputs.py F.......................                        [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_input_tree_hash_locked __________________________
+
+    def test_input_tree_hash_locked():
+        """Fixture tree under the lab directory must match pinned SHA-256."""
+>       assert _input_tree_checksum() == EXPECTED_INPUT_TREE_SHA256
+E       AssertionError: assert '3a93c076aa4f...9725525f05dbf' == 'd68b338eb77a...49af71c3ca13b'
+E         
+E         - d68b338eb77a4cfa281a8fa98940798dca3e30e982c01521a2649af71c3ca13b
+E         + 3a93c076aa4fb8ce3a1e2bff693a67b3cb7611ae2d3647394de9725525f05dbf
+
+/tests/test_outputs.py:107: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_file_exists
+PASSED ../tests/test_outputs.py::test_output_canonical_hash
+PASSED ../tests/test_outputs.py::test_top_level_keys_exact
+PASSED ../tests/test_outputs.py::test_summary_key_set
+PASSED ../tests/test_outputs.py::test_summary_field_hashes
+PASSED ../tests/test_outputs.py::test_internal_summary_consistency
+PASSED ../tests/test_outputs.py::test_rederived_report_matches_file
+PASSED ../tests/test_outputs.py::test_envelope_shadow_present
+PASSED ../tests/test_outputs.py::test_exact_duplicate_shadow_present
+PASSED ../tests/test_outputs.py::test_alias_envelope_shadow_present
+PASSED ../tests/test_outputs.py::test_integrity_bad_alias_present
+PASSED ../tests/test_outputs.py::test_integrity_duplicate_job_id_present
+PASSED ../tests/test_outputs.py::test_integrity_alias_cycle_present
+PASSED ../tests/test_outputs.py::test_integrity_orphan_alias_present
+PASSED ../tests/test_outputs.py::test_integrity_dst_gap_skip_present
+PASSED ../tests/test_outputs.py::test_maintenance_drops_experimental
+PASSED ../tests/test_outputs.py::test_merge_contested_positive
+PASSED ../tests/test_outputs.py::test_constrained_eviction_positive
+PASSED ../tests/test_outputs.py::test_ambiguous_hour_jobs_present
+PASSED ../tests/test_outputs.py::test_fire_overlap_partner_present
+PASSED ../tests/test_outputs.py::test_include_expansion_jobs_present
+PASSED ../tests/test_outputs.py::test_normalized_jobs_sorted
+PASSED ../tests/test_outputs.py::test_no_null_optional_keys
+FAILED ../tests/test_outputs.py::test_input_tree_hash_locked - AssertionError...
+========================= 1 failed, 23 passed in 0.10s =========================

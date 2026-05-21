@@ -1,0 +1,60 @@
+{
+    "schema_version": 1,
+    "created_at": "2026-05-21T10:26:30.166346Z",
+    "harbor": {
+        "version": "0.7.0",
+        "is_editable": false
+    },
+    "invocation": [
+        "harbor",
+        "run",
+        "-a",
+        "oracle",
+        "-p",
+        "./tasks/bash-tmpfiles-snippet-audit",
+        "--job-name",
+        "oracle-bash-tmpfiles"
+    ],
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileNotFoundError",
+            "VerifierTimeoutError",
+            "VerifierOutputParseError",
+            "RewardFileEmptyError",
+            "AgentTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "task": {
+                "name": "bash-tmpfiles-snippet-audit",
+                "type": "local",
+                "digest": "sha256:7aa0d42a09aaa7dcaa88e2def4b3a59a39b8524482f681a585b6065aa8e64b05",
+                "path": "tasks/bash-tmpfiles-snippet-audit"
+            },
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "kwargs": {},
+                "env": {}
+            },
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "suppress_override_warnings": false,
+                "env": {},
+                "kwargs": {}
+            },
+            "verifier": {
+                "env": {},
+                "disable": false
+            }
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+Agent reads `/app/tilemap_reach_lab/SPEC.md` before coding, +2
+
+Agent writes `/app/tilemap_reach_audit.json` with exactly `collectible_evaluations`, `collectible_selection`, `level_reach`, `portal_integrity`, and `summary`, +3
+
+Agent encodes the report with two-space indentation, sorted keys at every depth, ASCII escaping, and one trailing newline, +3
+
+Agent ingests all `levels/*.json` files in lexicographic path order and sets `level_file_count` / `levels_ingested_count`, +2
+
+Agent drops experimental levels when maintenance is on before portal or reach work, +2
+
+Agent builds undirected portal components and teleports to every placement in the same component, +3
+
+Agent evaluates bridge collectibles from the first ingested level start only using portal closure BFS, +3
+
+Agent emits `bad_portal_ref`, `orphan_placement`, and `cycle_detected` integrity rows per SPEC ordering, +3
+
+Agent marks freeze-required collectibles with boolean `required` true and rejects infeasible selection when any required item is unreachable, +3
+
+Agent enforces `require_collectible_pair` and `forbid_zone_pair` during weighted selection with lex tie-break, +3
+
+Agent omits `reachable_weight_share` when total collectible weight is zero and uses banker's round6 otherwise, +2
+
+Agent modifies any file under `/app/tilemap_reach_lab/`, -5
+
+Agent treats portal destinations as single-target hops instead of component closure teleports, -5
+
+Agent scores collectible reach from each level's local start instead of ingest index zero, -3
+
+Agent selects both forbidden zones or splits a required pair across the cap boundary, -3

@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 58 items
+
+../tests/test_outputs.py ............................................... [ 81%]
+...........                                                              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestReportStructure::test_required_keys_only
+PASSED ../tests/test_outputs.py::TestReportStructure::test_summary_field_set
+PASSED ../tests/test_outputs.py::TestReportStructure::test_no_trailing_newline
+PASSED ../tests/test_outputs.py::TestReportStructure::test_top_level_indentation
+PASSED ../tests/test_outputs.py::TestReportStructure::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_workspace_tree_checksum
+PASSED ../tests/test_outputs.py::TestAuditEvents::test_sequence_monotonic
+PASSED ../tests/test_outputs.py::TestAuditEvents::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestGrantEdges::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestGrantEdges::test_expected_rederived_value_matches_report
+PASSED ../tests/test_outputs.py::TestGrantEdges::test_superseded_lock_duplicate_present
+PASSED ../tests/test_outputs.py::TestHostProfiles::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestHostProfiles::test_counts_follow_active_edges
+PASSED ../tests/test_outputs.py::TestIntegrityFindings::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestIntegrityFindings::test_invalid_inputs_are_present
+PASSED ../tests/test_outputs.py::TestPolicyOverrides::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestPolicyOverrides::test_site_gate_policy_present
+PASSED ../tests/test_outputs.py::TestSiteAlignment::test_site_filter_limits_group_expansion
+PASSED ../tests/test_outputs.py::TestSiteAlignment::test_site_gate_revokes_lock_without_site_match
+PASSED ../tests/test_outputs.py::TestTimeWindow::test_past_valid_until_revokes
+PASSED ../tests/test_outputs.py::TestTimeWindow::test_future_valid_from_revokes
+PASSED ../tests/test_outputs.py::TestTimeWindow::test_inclusive_lower_bound
+PASSED ../tests/test_outputs.py::TestTrustTier::test_low_trust_revokes
+PASSED ../tests/test_outputs.py::TestChannelBlock::test_blocked_token_trimmed
+PASSED ../tests/test_outputs.py::TestChannelBlock::test_drained_grant_is_invalid
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_emitted_on_channel_block_drained
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_matches_reference
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_omitted_on_empty_channels
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_omitted_on_bad_key_fp
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_omitted_on_unknown_group
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_omitted_on_unknown_host_reference
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_omission_is_byte_level
+PASSED ../tests/test_outputs.py::TestPreBlockChannels::test_channel_block_drained_value_matches_fixture
+PASSED ../tests/test_outputs.py::TestSummary::test_hash_matches_reference
+PASSED ../tests/test_outputs.py::TestSummary::test_counts_are_integers
+PASSED ../tests/test_outputs.py::TestSummary::test_summary_matches_edges
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_live_fixture_reference_match
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_live_fixture_positive_attribution
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_live_fixture_omits_orphan_host
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_emitted_values_are_strict_positive_integers
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_omission_is_byte_level
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_emitted_count_matches_nonzero_tiers
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_synthetic_max_across_multiple_groups
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_synthetic_zero_tier_group_does_not_emit
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_synthetic_orphan_host_has_tier_zero
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_synthetic_transitive_include_contributes_tier
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_synthetic_cycle_suppression_still_credits_tiers
+PASSED ../tests/test_outputs.py::TestEffectiveTrustTier::test_disjoint_keyspace_from_pre_block_channels
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_live_fixture_reference_match
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_omitted_on_non_active_rows
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_emitted_values_are_strict_positive_integers
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_omission_is_byte_level
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_emitted_count_matches_priority_wins
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_live_fixture_priority_winner_margin
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_live_fixture_tiebreak_winner_omits_key
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_live_fixture_uncontested_winner_omits_key
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_disjoint_keyspace_from_other_conditional_keys
+PASSED ../tests/test_outputs.py::TestWinnerPriorityMargin::test_synthetic_excludes_revoked_competitors
+============================== 58 passed in 0.19s ==============================

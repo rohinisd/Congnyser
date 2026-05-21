@@ -1,0 +1,7 @@
+Fill gaps in the frozen telemetry lab at `/app/ts_gap_lab/` and write `/app/ts_gap_report.json`. The workspace is read-only: do not add, remove, or rename anything under `/app/ts_gap_lab/`; use `/app/` or `/tmp/` for scratch work.
+
+Implement in Go with the standard library under `/app` (for example `/app/main.go` with a `go.mod`). The Go toolchain lives at `/usr/local/go/bin/go`; run `export PATH="/usr/local/go/bin:$PATH"` if needed. `/tests/` is not present during your run.
+
+Read `/app/ts_gap_lab/SPEC.md` in full before coding. It defines baseline ingest from `series/*.json`, patch ingest from `patches/*.json`, the epoch fence against `epoch_state.json`, maintenance and zone-suppression filters, freeze and emergency merge modes with `last_wins_series` overrides, tumbling seasonal-decomposition windows, constrained per-window gap-fill budgets with `fill_together` and `forbid_adjacent_fill`, banker's-rounded `filled_value` (three decimals), `effective_gap_weight`, and `gap_fill_share`, plus optional attribution keys with omit-when-inapplicable semantics.
+
+Write `/app/ts_gap_report.json` as canonical UTF-8 JSON: two-space indentation, lexicographically sorted keys at every depth, ensure_ascii=True, and exactly one trailing newline. Top-level keys are exactly `filled_gaps` and `summary`. Sort `filled_gaps` by `(series_id, tick)`. Summary integer counts are JSON integers; mode and share fields are JSON strings.

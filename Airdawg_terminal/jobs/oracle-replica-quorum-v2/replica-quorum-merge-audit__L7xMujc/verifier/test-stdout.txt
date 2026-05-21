@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 47 items
+
+../tests/test_outputs.py ............................................... [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[MANIFEST.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[NOTES.md]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[SPEC.md]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[control/README.txt]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[control/maintenance.flag]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[events/event_log.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[lab_revision.txt]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[policies.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[pool_state.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/01-alpha.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/02-beta.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/03-gamma.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/04-delta.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/05-epsilon.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/06-zeta.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/07-eta.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/08-iota.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/09-kappa.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/10-lambda.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/11-mu.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/12-nu.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[replicas/13-tau.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[schemas/policies.schema.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[schemas/replica-row.schema.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[schemas/summary.schema.json]
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_input_file_unchanged[zones.json]
+PASSED ../tests/test_outputs.py::TestGoBuildArtifact::test_src_dir_has_go_sources
+PASSED ../tests/test_outputs.py::TestGoBuildArtifact::test_binary_exists
+PASSED ../tests/test_outputs.py::TestOutputPresence::test_audit_file_exists_only_output
+PASSED ../tests/test_outputs.py::TestOutputPresence::test_audit_canonical_bytes
+PASSED ../tests/test_outputs.py::TestOutputPresence::test_audit_matches_python_canonical_serializer
+PASSED ../tests/test_outputs.py::TestOutputFragments::test_effective_primaries_fragment
+PASSED ../tests/test_outputs.py::TestOutputFragments::test_summary_fragment
+PASSED ../tests/test_outputs.py::TestSummaryCounts::test_summary_keys_exact
+PASSED ../tests/test_outputs.py::TestSummaryCounts::test_summary_pinned_totals
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_rows_sorted_by_shard_id
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_quorum_failed_shards_absent
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_gamma_promotion_applied
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_only_gamma_has_promotion_event_id
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_alpha_demotion_routes_to_alpha_r2
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_priority_tiebreak_eta
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_priority_tiebreak_zeta
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_row_required_keys_sorted_on_disk
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_epsilon_quorum_via_quorum_zone
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_tau_region_tiebreak_beats_replica_id
+PASSED ../tests/test_outputs.py::TestEffectivePrimaries::test_distinct_zone_count_is_region_cardinality
+PASSED ../tests/test_outputs.py::TestBinaryEnvPaths::test_custom_env_paths
+============================== 47 passed in 0.09s ==============================

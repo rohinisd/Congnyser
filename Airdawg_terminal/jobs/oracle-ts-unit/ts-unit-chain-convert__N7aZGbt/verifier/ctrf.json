@@ -1,0 +1,173 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 17,
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779359162.6473901,
+            "stop": 1779359162.7654169
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0013583259988081409,
+                "start": 1779359162.7186723,
+                "stop": 1779359162.7263675,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_input_hashes_locked",
+                "status": "passed",
+                "duration": 0.0016318609996233135,
+                "start": 1779359162.7269368,
+                "stop": 1779359162.7302082,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_report_sha256",
+                "status": "passed",
+                "duration": 0.000646454998786794,
+                "start": 1779359162.730528,
+                "stop": 1779359162.7320845,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_top_level_keys",
+                "status": "passed",
+                "duration": 0.0006391510014509549,
+                "start": 1779359162.7323387,
+                "stop": 1779359162.7338145,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_keys",
+                "status": "passed",
+                "duration": 0.0004515409982559504,
+                "start": 1779359162.7340198,
+                "stop": 1779359162.7349079,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_field_fragment_hashes",
+                "status": "passed",
+                "duration": 0.0008256500004790723,
+                "start": 1779359162.735096,
+                "stop": 1779359162.7389576,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_reredived_report_matches_reference",
+                "status": "passed",
+                "duration": 0.001988912999877357,
+                "start": 1779359162.739267,
+                "stop": 1779359162.7418013,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_canonical_trailing_newline",
+                "status": "passed",
+                "duration": 0.0004012160006823251,
+                "start": 1779359162.7420173,
+                "stop": 1779359162.7474225,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_experimental_drop_count",
+                "status": "passed",
+                "duration": 0.0004107889999431791,
+                "start": 1779359162.747633,
+                "stop": 1779359162.748585,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_known_lineage_blocked_classified",
+                "status": "passed",
+                "duration": 0.00038004599991836585,
+                "start": 1779359162.7487712,
+                "stop": 1779359162.7497349,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_known_gate_fail_classified",
+                "status": "passed",
+                "duration": 0.0003467089991318062,
+                "start": 1779359162.7498832,
+                "stop": 1779359162.7506566,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_known_refit_outlier_stays_gate_fail",
+                "status": "passed",
+                "duration": 0.0007750570021016756,
+                "start": 1779359162.7508147,
+                "stop": 1779359162.7536733,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_known_refit_curve_present",
+                "status": "passed",
+                "duration": 0.00042821899842238054,
+                "start": 1779359162.7538903,
+                "stop": 1779359162.7548146,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_frozen_batch_override_wins",
+                "status": "passed",
+                "duration": 0.0004460660002223449,
+                "start": 1779359162.7550008,
+                "stop": 1779359162.755931,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_insufficient_curve_counted",
+                "status": "passed",
+                "duration": 0.006329559999358025,
+                "start": 1779359162.7561088,
+                "stop": 1779359162.762996,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_suppressed_warm_up_and_invalid_window",
+                "status": "passed",
+                "duration": 0.0005254080024315044,
+                "start": 1779359162.7632108,
+                "stop": 1779359162.7641172,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_gate_reason_omitted_when_ok",
+                "status": "passed",
+                "duration": 0.00038855999991938006,
+                "start": 1779359162.7642982,
+                "stop": 1779359162.7650783,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            }
+        ]
+    }
+}

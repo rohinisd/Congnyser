@@ -1,0 +1,60 @@
+{
+    "schema_version": 1,
+    "created_at": "2026-05-21T07:28:52.461984Z",
+    "harbor": {
+        "version": "0.7.0",
+        "is_editable": false
+    },
+    "invocation": [
+        "harbor",
+        "run",
+        "-a",
+        "oracle",
+        "-p",
+        "./tasks/cloud-iam-incident-triage",
+        "--job-name",
+        "oracle-cloud-iam"
+    ],
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "AgentTimeoutError",
+            "VerifierOutputParseError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "task": {
+                "name": "cloud-iam-incident-triage",
+                "type": "local",
+                "digest": "sha256:d72a979ae64105033b4dc7ffce9c17d4154b59c11935945c6e325518d8a79b48",
+                "path": "tasks/cloud-iam-incident-triage"
+            },
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "kwargs": {},
+                "env": {}
+            },
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "suppress_override_warnings": false,
+                "env": {},
+                "kwargs": {}
+            },
+            "verifier": {
+                "env": {},
+                "disable": false
+            }
+        }
+    ]
+}

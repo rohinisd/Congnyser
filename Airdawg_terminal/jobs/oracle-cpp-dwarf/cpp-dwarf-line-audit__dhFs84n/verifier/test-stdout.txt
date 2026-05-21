@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+cachedir: tmp/pytest_cache
+rootdir: /
+plugins: json-ctrf-0.3.5
+collected 32 items
+
+../tests/test_outputs.py F...............................                [100%]
+
+=================================== FAILURES ===================================
+_________________ TestInputIntegrity.test_input_tree_checksum __________________
+
+self = <test_outputs.TestInputIntegrity object at 0x700afe3f4190>
+
+    def test_input_tree_checksum(self):
+        """Fixture tree under dwarf_lab is checksum-locked."""
+>       assert _input_tree_checksum() == EXPECTED_INPUT_TREE_SHA256
+E       AssertionError: assert '6eae76b8d678...02203d0dbeb37' == '6bb4c256727d...3a03a8d32cc4e'
+E         
+E         - 6bb4c256727d74a817394e98adf21c7c48ba322d6ff7c6919643a03a8d32cc4e
+E         + 6eae76b8d678eb4a552eef79f51ad20512c26e12c37499cab7902203d0dbeb37
+
+/tests/test_outputs.py:619: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::TestInputIntegrity::test_line_file_count_matches_glob
+PASSED ../tests/test_outputs.py::TestReportShape::test_output_canonical_hash
+PASSED ../tests/test_outputs.py::TestReportShape::test_top_level_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_summary_keys
+PASSED ../tests/test_outputs.py::TestReportShape::test_canonical_serialization
+PASSED ../tests/test_outputs.py::TestReportShape::test_field_hashes
+PASSED ../tests/test_outputs.py::TestFilters::test_experimental_dropped_under_maintenance
+PASSED ../tests/test_outputs.py::TestFilters::test_tag_suppressed_count
+PASSED ../tests/test_outputs.py::TestMerge::test_prologue_merge_contested_summary
+PASSED ../tests/test_outputs.py::TestMerge::test_merge_losers_on_helper_duplicate_address
+PASSED ../tests/test_outputs.py::TestMerge::test_duplicate_address_prologue_min_line
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_unexpected_break_present
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_expected_break_present
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_helper_cu_unexpected_gap
+PASSED ../tests/test_outputs.py::TestStatementGaps::test_gap_findings_sorted
+PASSED ../tests/test_outputs.py::TestEffectiveIsStmt::test_prologue_end_forces_statement
+PASSED ../tests/test_outputs.py::TestEffectiveIsStmt::test_epilogue_begin_not_effective_statement
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_reference_equivalence
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_constrained_evicted_count_positive
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_evicted_address_share_format
+PASSED ../tests/test_outputs.py::TestConstrainedEviction::test_address_bucket_cap_enforced
+PASSED ../tests/test_outputs.py::TestAttribution::test_adjacent_collision_partner
+PASSED ../tests/test_outputs.py::TestAttribution::test_stmt_chain_orphan_on_overlay_mate
+PASSED ../tests/test_outputs.py::TestAttribution::test_no_null_optional_keys
+PASSED ../tests/test_outputs.py::TestCuIntegrity::test_cu_orphan_count_positive
+PASSED ../tests/test_outputs.py::TestCuIntegrity::test_cu_cycle_count_positive
+PASSED ../tests/test_outputs.py::TestProloguePressure::test_prologue_pressure_total_positive
+PASSED ../tests/test_outputs.py::TestProloguePressure::test_prologue_pressure_on_overlay_row
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_line_sort_order
+PASSED ../tests/test_outputs.py::TestRowShape::test_row_required_keys
+PASSED ../tests/test_outputs.py::TestRowShape::test_effective_address_share_six_decimals
+FAILED ../tests/test_outputs.py::TestInputIntegrity::test_input_tree_checksum
+=================== 1 failed, 31 passed in 185.80s (0:03:05) ===================

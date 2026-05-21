@@ -1,0 +1,1 @@
+{"type": "object", "required": ["timer_id", "unit_key", "on_calendar_minute", "priority"]}

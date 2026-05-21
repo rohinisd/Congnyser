@@ -1,0 +1,803 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 87,
+            "passed": 87,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1779355128.5534413,
+            "stop": 1779355273.1490338
+        },
+        "tests": [
+            {
+                "name": "tests/test_outputs.py::test_required_top_level_keys",
+                "status": "passed",
+                "duration": 0.0005683689996658359,
+                "start": 1779355128.6505175,
+                "stop": 1779355128.6518784,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_input_tree_checksum",
+                "status": "passed",
+                "duration": 0.00112955200165743,
+                "start": 1779355128.6520457,
+                "stop": 1779355128.6536074,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_field_hashes",
+                "status": "passed",
+                "duration": 0.000496236001708894,
+                "start": 1779355128.6538026,
+                "stop": 1779355128.6548297,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_rederived_report_matches_agent_output",
+                "status": "passed",
+                "duration": 107.56413674599935,
+                "start": 1779355128.6550376,
+                "stop": 1779355247.116085,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_required_keys",
+                "status": "passed",
+                "duration": 0.0007963919997564517,
+                "start": 1779355247.116691,
+                "stop": 1779355247.118189,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_integer_fields_are_ints_not_bool",
+                "status": "passed",
+                "duration": 0.00040728500061959494,
+                "start": 1779355247.1185627,
+                "stop": 1779355247.119506,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_counts_consistent",
+                "status": "passed",
+                "duration": 0.0003683830000227317,
+                "start": 1779355247.1196864,
+                "stop": 1779355247.1206925,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_summary_mode_strings",
+                "status": "passed",
+                "duration": 0.0005372279993025586,
+                "start": 1779355247.120901,
+                "stop": 1779355247.1221468,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_lots_sorted_key",
+                "status": "passed",
+                "duration": 0.00040545599949837197,
+                "start": 1779355247.1223123,
+                "stop": 1779355247.1233792,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_route_required_keys",
+                "status": "passed",
+                "duration": 0.000350105001416523,
+                "start": 1779355247.1235378,
+                "stop": 1779355247.1244137,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_canonical_serialization",
+                "status": "passed",
+                "duration": 0.0005337679995136568,
+                "start": 1779355247.1245732,
+                "stop": 1779355247.1256,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_maintenance_filter_excludes_archived_lots",
+                "status": "passed",
+                "duration": 0.00046617499901913106,
+                "start": 1779355247.1257613,
+                "stop": 1779355247.1267045,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_sector_suppression_excludes_named_sectors",
+                "status": "passed",
+                "duration": 0.0004164499987382442,
+                "start": 1779355247.126862,
+                "stop": 1779355247.127722,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_capacity_constraint_satisfied_for_every_sector",
+                "status": "passed",
+                "duration": 0.004530292999334051,
+                "start": 1779355247.1279218,
+                "stop": 1779355247.133024,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_chain_integrity_satisfied",
+                "status": "passed",
+                "duration": 0.0004772319989569951,
+                "start": 1779355247.1332867,
+                "stop": 1779355247.1343899,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_is_minimum_cardinality_against_brute_force",
+                "status": "passed",
+                "duration": 0.0003612279979279265,
+                "start": 1779355247.1345696,
+                "stop": 1779355247.1355047,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_evicted_count_matches_lower_bound_with_chain_and_hedge",
+                "status": "passed",
+                "duration": 0.0003611779993661912,
+                "start": 1779355247.1356719,
+                "stop": 1779355247.136553,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_is_string_with_two_decimals",
+                "status": "passed",
+                "duration": 0.0003998499996669125,
+                "start": 1779355247.1367462,
+                "stop": 1779355247.137563,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_live_fixture_value",
+                "status": "passed",
+                "duration": 0.00034672199944907334,
+                "start": 1779355247.1377263,
+                "stop": 1779355247.1385183,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_consistent_with_constrained_count",
+                "status": "passed",
+                "duration": 0.0003409969995118445,
+                "start": 1779355247.1386805,
+                "stop": 1779355247.1394603,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_specific_survivors_lock",
+                "status": "passed",
+                "duration": 0.00034245900133100804,
+                "start": 1779355247.1396205,
+                "stop": 1779355247.1405294,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_ingest_and_post_filter_collision_counts",
+                "status": "passed",
+                "duration": 0.00039987400123209227,
+                "start": 1779355247.1406891,
+                "stop": 1779355247.141716,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_multi_file_ingest_preserves_order",
+                "status": "passed",
+                "duration": 0.0007334319998335559,
+                "start": 1779355247.141876,
+                "stop": 1779355247.1433125,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_weight_is_six_decimal_string",
+                "status": "passed",
+                "duration": 0.00040187500235333573,
+                "start": 1779355247.143472,
+                "stop": 1779355247.1459873,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_effective_weight_per_account_sums_to_one",
+                "status": "passed",
+                "duration": 0.0005324920002749423,
+                "start": 1779355247.146239,
+                "stop": 1779355247.147387,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_freeze_first_wins_synthetic",
+                "status": "passed",
+                "duration": 0.00041992400110757444,
+                "start": 1779355247.1476116,
+                "stop": 1779355247.1484835,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_freeze_differs_from_last_wins_synthetic",
+                "status": "passed",
+                "duration": 0.0003878290008287877,
+                "start": 1779355247.1486435,
+                "stop": 1779355247.1494768,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_freeze_overridden_by_rebalance_synthetic",
+                "status": "passed",
+                "duration": 0.0003320119994896231,
+                "start": 1779355247.1496413,
+                "stop": 1779355247.1505454,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_rebalance_engaged_maintenance_on_inverts_priority_synthetic",
+                "status": "passed",
+                "duration": 0.00036836099934589583,
+                "start": 1779355247.1507084,
+                "stop": 1779355247.1517334,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_no_caps_no_chains_keeps_everything_synthetic",
+                "status": "passed",
+                "duration": 0.0003541029982443433,
+                "start": 1779355247.1518936,
+                "stop": 1779355247.1527138,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_chain_with_missing_child_forces_parent_eviction_synthetic",
+                "status": "passed",
+                "duration": 0.0003786869983741781,
+                "start": 1779355247.1531086,
+                "stop": 1779355247.1540408,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_minimum_cardinality_beats_greedy_synthetic",
+                "status": "passed",
+                "duration": 0.00034082800084433984,
+                "start": 1779355247.1542015,
+                "stop": 1779355247.1550417,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_lex_min_tiebreak_synthetic",
+                "status": "passed",
+                "duration": 0.00030704299751960207,
+                "start": 1779355247.1552007,
+                "stop": 1779355247.155886,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_priority_sum_tiebreak_synthetic",
+                "status": "passed",
+                "duration": 0.0003092599999945378,
+                "start": 1779355247.156034,
+                "stop": 1779355247.1569092,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_zero_when_only_chain_forced_synthetic",
+                "status": "passed",
+                "duration": 0.00036019599974679295,
+                "start": 1779355247.1571066,
+                "stop": 1779355247.1582153,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_one_when_only_capacity_forced_synthetic",
+                "status": "passed",
+                "duration": 0.0003264779988967348,
+                "start": 1779355247.1583807,
+                "stop": 1779355247.1591706,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_mixed_partition_synthetic",
+                "status": "passed",
+                "duration": 0.0004221440012770472,
+                "start": 1779355247.1593978,
+                "stop": 1779355247.1614156,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_evicted_capacity_share_banker_rounding_half_tie",
+                "status": "passed",
+                "duration": 0.00045846499779145233,
+                "start": 1779355247.1617963,
+                "stop": 1779355247.162845,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_constrained_eviction_matches_brute_force_on_random_small_inputs",
+                "status": "passed",
+                "duration": 0.0015977830007614102,
+                "start": 1779355247.1630821,
+                "stop": 1779355247.1652071,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_mutex_dormant_when_one_endpoint_outside_winners",
+                "status": "passed",
+                "duration": 0.0003374559983058134,
+                "start": 1779355247.1654139,
+                "stop": 1779355247.1662612,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_mutex_active_pair_drops_one_by_priority_sum_tiebreak",
+                "status": "passed",
+                "duration": 0.00032397299946751446,
+                "start": 1779355247.1664264,
+                "stop": 1779355247.1672363,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_mutex_triple_chain_creates_independent_set",
+                "status": "passed",
+                "duration": 0.00032112000008055475,
+                "start": 1779355247.1673927,
+                "stop": 1779355247.1682646,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_mutex_self_pair_is_ignored",
+                "status": "passed",
+                "duration": 0.0003516630004014587,
+                "start": 1779355247.1684217,
+                "stop": 1779355247.1693263,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_mutex_interaction_with_chain",
+                "status": "passed",
+                "duration": 0.0003345439999975497,
+                "start": 1779355247.1694837,
+                "stop": 1779355247.1704059,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_present_on_live_e_f",
+                "status": "passed",
+                "duration": 0.0003961649981647497,
+                "start": 1779355247.170563,
+                "stop": 1779355247.1715333,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_absent_when_partner_outside_winners",
+                "status": "passed",
+                "duration": 0.00035927800126955844,
+                "start": 1779355247.1717525,
+                "stop": 1779355247.1725988,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_absent_when_no_hedge_pair",
+                "status": "passed",
+                "duration": 0.00036156599890091456,
+                "start": 1779355247.1727598,
+                "stop": 1779355247.1735725,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_unordered_pair_either_direction_synthetic",
+                "status": "passed",
+                "duration": 0.0003479210008663358,
+                "start": 1779355247.1737723,
+                "stop": 1779355247.174531,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_lex_min_when_multiple_excluded_partners_synthetic",
+                "status": "passed",
+                "duration": 0.000374265999198542,
+                "start": 1779355247.1747665,
+                "stop": 1779355247.1760476,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_omitted_when_partner_outside_winners_synthetic",
+                "status": "passed",
+                "duration": 0.0004018340005131904,
+                "start": 1779355247.1762204,
+                "stop": 1779355247.1771383,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_self_pair_is_ignored_synthetic",
+                "status": "passed",
+                "duration": 0.00039929800004756544,
+                "start": 1779355247.1773233,
+                "stop": 1779355247.1783009,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_o_admin2",
+                "status": "passed",
+                "duration": 0.00042182699871773366,
+                "start": 1779355247.1785157,
+                "stop": 1779355247.1796124,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_west_pool_survivors",
+                "status": "passed",
+                "duration": 0.0003506240009301109,
+                "start": 1779355247.1797767,
+                "stop": 1779355247.1805418,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_absent_on_core_pool_survivor_o_m2",
+                "status": "passed",
+                "duration": 0.00036301199907029513,
+                "start": 1779355247.1807382,
+                "stop": 1779355247.181527,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_present_on_live_ap_pool_survivors",
+                "status": "passed",
+                "duration": 0.0003409290002309717,
+                "start": 1779355247.1816854,
+                "stop": 1779355247.1824226,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_hedge_partner_id_present_on_live_ap_pool_survivors",
+                "status": "passed",
+                "duration": 0.0003437909999775002,
+                "start": 1779355247.1825817,
+                "stop": 1779355247.1833088,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_matches_reference_on_live_fixture",
+                "status": "passed",
+                "duration": 0.00035307399957673624,
+                "start": 1779355247.1834686,
+                "stop": 1779355247.1842062,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_byte_level_omission_count",
+                "status": "passed",
+                "duration": 0.00031219499942380935,
+                "start": 1779355247.1843915,
+                "stop": 1779355247.1850564,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_absent_when_no_pair_orphans_synthetic",
+                "status": "passed",
+                "duration": 0.000321854000503663,
+                "start": 1779355247.1852374,
+                "stop": 1779355247.185952,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_absent_when_partner_in_different_sector_synthetic",
+                "status": "passed",
+                "duration": 0.0007467899995390326,
+                "start": 1779355247.1861095,
+                "stop": 1779355247.187249,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_lex_min_when_multiple_orphans_synthetic",
+                "status": "passed",
+                "duration": 0.000340370997946593,
+                "start": 1779355247.1874163,
+                "stop": 1779355247.188151,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_does_not_fire_on_capacity_forced_eviction_synthetic",
+                "status": "passed",
+                "duration": 0.0003226349981559906,
+                "start": 1779355247.1883142,
+                "stop": 1779355247.1890697,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_does_not_fire_on_hedge_forced_eviction_synthetic",
+                "status": "passed",
+                "duration": 0.000646034000965301,
+                "start": 1779355247.1892872,
+                "stop": 1779355247.1910417,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_and_hedge_partner_id_coexist_on_same_row_synthetic",
+                "status": "passed",
+                "duration": 0.00035293200016894843,
+                "start": 1779355247.1912363,
+                "stop": 1779355247.1921268,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_pair_orphan_sector_id_omitted_for_orphaned_parent_itself_synthetic",
+                "status": "passed",
+                "duration": 0.0003817249998974148,
+                "start": 1779355247.1923013,
+                "stop": 1779355247.1931734,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_banker_rounding_half_tie_to_even_synthetic",
+                "status": "passed",
+                "duration": 0.00028947600185347255,
+                "start": 1779355247.1933494,
+                "stop": 1779355247.1940393,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_banker_rounding_pipeline_synthetic",
+                "status": "passed",
+                "duration": 0.0003142489986203145,
+                "start": 1779355247.1941967,
+                "stop": 1779355247.194871,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_weight_zero_total_yields_zero_synthetic",
+                "status": "passed",
+                "duration": 0.00032620599995425437,
+                "start": 1779355247.1950197,
+                "stop": 1779355247.195702,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeLoserIds::test_live_fixture_reference_match",
+                "status": "passed",
+                "duration": 0.0003314440000394825,
+                "start": 1779355247.1958516,
+                "stop": 1779355247.1965282,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeLoserIds::test_live_archive_triple_collision",
+                "status": "passed",
+                "duration": 0.0003614029992604628,
+                "start": 1779355247.19667,
+                "stop": 1779355247.1973724,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeLoserIds::test_runner_up_equals_first_loser",
+                "status": "passed",
+                "duration": 0.0003305569989606738,
+                "start": 1779355247.197526,
+                "stop": 1779355247.198192,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeLoserIds::test_synthetic_uncontested_omits_array",
+                "status": "passed",
+                "duration": 0.0003313530014565913,
+                "start": 1779355247.1983488,
+                "stop": 1779355247.1991282,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestFreezeOverrides::test_live_fixture_archive_last_wins",
+                "status": "passed",
+                "duration": 0.0003801669990934897,
+                "start": 1779355247.1993084,
+                "stop": 1779355247.2000797,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestFreezeOverrides::test_synthetic_override_last_wins",
+                "status": "passed",
+                "duration": 0.00033365400122420397,
+                "start": 1779355247.2002509,
+                "stop": 1779355247.2010443,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestFreezeOverrides::test_synthetic_non_override_stays_freeze_first",
+                "status": "passed",
+                "duration": 0.00033930500103451777,
+                "start": 1779355247.2012303,
+                "stop": 1779355247.2019608,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestFreezeOverrides::test_rebalance_ignores_freeze_override",
+                "status": "passed",
+                "duration": 0.0004038440001750132,
+                "start": 1779355247.202143,
+                "stop": 1779355247.2029684,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_merge_contested_group_count_matches_reference",
+                "status": "passed",
+                "duration": 0.00043010799890907947,
+                "start": 1779355247.2031274,
+                "stop": 1779355247.2039578,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_live_fixture_reference_match",
+                "status": "passed",
+                "duration": 0.0005198270009714179,
+                "start": 1779355247.2041337,
+                "stop": 1779355247.2051094,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_live_fixture_freeze_contest_winner",
+                "status": "passed",
+                "duration": 0.0005759710002166685,
+                "start": 1779355247.2072167,
+                "stop": 1779355247.2082918,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_emitted_values_are_non_empty_strings",
+                "status": "passed",
+                "duration": 0.0004587780003930675,
+                "start": 1779355247.2084954,
+                "stop": 1779355247.2094653,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_omission_is_byte_level",
+                "status": "passed",
+                "duration": 0.0003863020010612672,
+                "start": 1779355247.2096648,
+                "stop": 1779355247.2104807,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_emitted_count_matches_reference",
+                "status": "passed",
+                "duration": 0.00040432300011161715,
+                "start": 1779355247.2106981,
+                "stop": 1779355247.2115595,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_synthetic_uncontested_omits_key",
+                "status": "passed",
+                "duration": 0.0003341669998917496,
+                "start": 1779355247.2117343,
+                "stop": 1779355247.2124946,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_synthetic_contested_emits_lex_min_loser",
+                "status": "passed",
+                "duration": 0.00032207199910772033,
+                "start": 1779355247.2126591,
+                "stop": 1779355247.2133088,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::TestMergeRunnerUpId::test_disjoint_keyspace_from_other_conditionals",
+                "status": "passed",
+                "duration": 0.0003656310018413933,
+                "start": 1779355247.2134554,
+                "stop": 1779355247.214171,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_agent_binary_is_elf_or_skipped_for_source_solutions",
+                "status": "passed",
+                "duration": 0.003991770998254651,
+                "start": 1779355247.2143188,
+                "stop": 1779355247.2188377,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            },
+            {
+                "name": "tests/test_outputs.py::test_report_is_byte_identical_on_two_consecutive_runs",
+                "status": "passed",
+                "duration": 23.094223163001516,
+                "start": 1779355247.2190332,
+                "stop": 1779355273.1463473,
+                "retries": 0,
+                "file_path": "tests/test_outputs.py"
+            }
+        ]
+    }
+}
